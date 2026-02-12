@@ -7,6 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
+        /* ========== ТВОЙ ПОЛНЫЙ СТИЛЬ ========== */
         * {
             margin: 0;
             padding: 0;
@@ -24,6 +25,7 @@
             min-height: 100vh;
             padding: 1rem;
             color: #1e1e1e;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
         .auth-container {
@@ -36,30 +38,161 @@
             border: 1px solid #eaeef2;
             margin-bottom: 1rem;
             position: relative;
-            transition: all 0.3s ease;
+            transition: height 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), 
+                        min-height 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
+                        padding 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
+                        background 0.3s ease,
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+            will-change: height, min-height;
+            overflow: hidden;
         }
 
-        /* ========== ИДЕАЛЬНЫЕ ПЛАВНЫЕ ПЕРЕХОДЫ С ИЗМЕНЕНИЕМ РАЗМЕРА ========== */
+        /* ========== ТЕМЫ ОФОРМЛЕНИЯ ========== */
+        body.theme-light {
+            background: #f5f7fa;
+        }
+        body.theme-light .auth-container {
+            background: #ffffff;
+            border-color: #eaeef2;
+        }
+
+        body.theme-dark {
+            background: #0a0a0c;
+        }
+        body.theme-dark .auth-container {
+            background: #1c1c1e;
+            border-color: #3a3a3c;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+        body.theme-dark .auth-container,
+        body.theme-dark .form-title,
+        body.theme-dark .app-name,
+        body.theme-dark .input-label,
+        body.theme-dark .input-field input,
+        body.theme-dark .modal-content,
+        body.theme-dark .preview-card {
+            color: #ffffff;
+        }
+        body.theme-dark .input-field {
+            background: #2c2c2e;
+            border-color: #3a3a3c;
+        }
+        body.theme-dark .input-field input {
+            color: #ffffff;
+        }
+        body.theme-dark .register-tabs {
+            background: #2c2c2e;
+        }
+        body.theme-dark .register-tab.active {
+            background: #3a3a3c;
+            color: white;
+        }
+
+        body.theme-aqua {
+            background: #e0f7fa;
+        }
+        body.theme-aqua .auth-container {
+            background: linear-gradient(145deg, #b2ebf2, #80deea);
+            border-color: #4dd0e1;
+        }
+
+        body.theme-sun {
+            background: #fff3e0;
+        }
+        body.theme-sun .auth-container {
+            background: linear-gradient(145deg, #ffe0b2, #ffcc80);
+            border-color: #ffb74d;
+        }
+
+        body.theme-scarlet {
+            background: #ffebee;
+        }
+        body.theme-scarlet .auth-container {
+            background: linear-gradient(145deg, #ffcdd2, #ef9a9a);
+            border-color: #ef5350;
+        }
+
+        body.theme-purple {
+            background: #f3e5f5;
+        }
+        body.theme-purple .auth-container {
+            background: linear-gradient(145deg, #e1bee7, #ce93d8);
+            border-color: #ba68c8;
+        }
+
+        body.theme-space {
+            background: #000000;
+        }
+        body.theme-space .auth-container {
+            background: #ffffff;
+            border-color: #000000;
+        }
+
+        body.theme-cubex {
+            background: #0a0a0c;
+        }
+        body.theme-cubex .auth-container {
+            background: linear-gradient(145deg, #1e1e1e, #2d1b4a);
+            border-color: #6b46c1;
+        }
+        body.theme-cubex .auth-container,
+        body.theme-cubex .form-title,
+        body.theme-cubex .app-name,
+        body.theme-cubex .input-label,
+        body.theme-cubex .input-field input,
+        body.theme-cubex .modal-content {
+            color: #ffffff;
+        }
+
+        /* ========== УБРАНА ЧЕРНАЯ ОБВОДКА ========== */
+        input, button, textarea, select {
+            outline: none !important;
+        }
+
+        .input-field:focus-within {
+            border-color: #c0c8cf !important;
+            background: #ffffff;
+            box-shadow: none !important;
+        }
+
+        .input-field input:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ========== ПЛАВНЫЕ ПЕРЕХОДЫ ========== */
         .form-wrapper {
             width: 100%;
             transition: opacity 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), 
-                        transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
-            will-change: opacity, transform;
+                        transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+                        visibility 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+            will-change: opacity, transform, visibility;
         }
 
         .hidden-form {
-            display: none !important;
+            display: block !important;
             opacity: 0;
             transform: scale(0.96) translateY(15px);
+            visibility: hidden;
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
         }
 
         .visible-form {
             display: block !important;
             opacity: 1;
             transform: scale(1) translateY(0);
+            visibility: visible;
+            pointer-events: all;
+            position: relative;
+            top: auto;
+            left: auto;
         }
 
-        /* Плавный контейнер для изменения высоты */
         .form-container {
             position: relative;
             width: 100%;
@@ -67,28 +200,45 @@
             transition: min-height 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
         }
 
-        /* Плавные поля */
         .field-group {
             transition: opacity 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
                         transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
                         height 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
                         margin 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
-                        padding 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+                        padding 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
+                        visibility 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
             will-change: opacity, transform, height;
             overflow: hidden;
         }
 
         .hidden-field {
-            display: none !important;
+            display: block !important;
             opacity: 0;
             transform: translateY(-12px) scale(0.98);
             height: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
             visibility: hidden;
+            pointer-events: none;
         }
 
-        /* Логотип */
+        /* ===== КРАСНАЯ ОШИБКА ДЛЯ ПОЛЕЙ ===== */
+        .input-field.error-field {
+            border-color: #e46b6b !important;
+            background: #fff5f5 !important;
+        }
+
+        .error-text {
+            color: #b15555;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            margin-left: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ===== ВЕСЬ ТВОЙ ДИЗАЙН ===== */
         .logo-section {
             display: flex;
             flex-direction: column;
@@ -167,7 +317,6 @@
             margin-top: 0.2rem;
         }
 
-        /* Заголовки */
         .form-title {
             font-size: 1.5rem;
             font-weight: 650;
@@ -185,7 +334,6 @@
             text-align: center;
         }
 
-        /* Поля */
         .input-group {
             margin-bottom: 1rem;
             display: flex;
@@ -224,7 +372,7 @@
             border: 1.5px solid #e4e8ec;
             border-radius: 18px;
             padding: 0.65rem 1.2rem;
-            transition: border 0.15s ease, background 0.15s ease;
+            transition: border 0.15s ease, background 0.15s ease, color 0.3s ease;
         }
 
         .input-field i {
@@ -243,6 +391,8 @@
             padding: 0.1rem 0;
             font-family: 'Inter', sans-serif;
             color: #1c1f24;
+            outline: none !important;
+            transition: color 0.3s ease;
         }
 
         .input-field input::placeholder {
@@ -250,12 +400,6 @@
             font-weight: 350;
         }
 
-        .input-field:focus-within {
-            border-color: #c0c8cf;
-            background: #ffffff;
-        }
-
-        /* Пароль с глазиком */
         .password-wrapper {
             position: relative;
             width: 100%;
@@ -271,6 +415,7 @@
             padding: 0.1rem 0;
             padding-right: 35px;
             line-height: 1.5;
+            outline: none !important;
         }
 
         .password-toggle {
@@ -290,6 +435,7 @@
             justify-content: center;
             font-size: 1rem;
             transition: color 0.15s;
+            outline: none !important;
         }
 
         .password-toggle:hover {
@@ -301,7 +447,6 @@
             margin: 0;
         }
 
-        /* Табы */
         .register-tabs {
             display: flex;
             gap: 8px;
@@ -309,6 +454,7 @@
             background: #f2f5f7;
             padding: 4px;
             border-radius: 28px;
+            transition: background 0.3s ease;
         }
 
         .register-tab {
@@ -321,7 +467,8 @@
             font-weight: 600;
             color: #4f5a62;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.2s ease, color 0.3s ease, background 0.3s ease;
+            outline: none !important;
         }
 
         .register-tab.active {
@@ -334,7 +481,6 @@
             margin-right: 6px;
         }
 
-        /* Анимация кнопок */
         .animated-link {
             position: relative;
             display: inline-block;
@@ -346,6 +492,7 @@
             overflow: visible;
             line-height: 1.5;
             vertical-align: baseline;
+            transition: color 0.3s ease;
         }
 
         .animated-link::after {
@@ -372,7 +519,6 @@
             padding-bottom: 0;
         }
 
-        /* Кнопка */
         .action-btn {
             background: #1b1f23;
             color: white;
@@ -386,11 +532,12 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            transition: 0.18s;
+            transition: 0.18s, background 0.3s ease, border-color 0.3s ease;
             cursor: pointer;
             letter-spacing: 0.2px;
             margin-bottom: 1.4rem;
             border: 1px solid #1b1f23;
+            outline: none !important;
         }
 
         .action-btn i {
@@ -408,7 +555,6 @@
             transform: translateX(4px);
         }
 
-        /* Кнопки соцсетей */
         .alt-auth {
             display: flex;
             flex-direction: column;
@@ -428,14 +574,16 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            transition: 0.15s;
+            transition: 0.15s, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
             cursor: pointer;
             width: 100%;
+            outline: none !important;
         }
 
         .alt-btn i {
             color: #5f6a74;
             font-size: 1rem;
+            transition: color 0.3s ease;
         }
 
         .alt-btn:hover {
@@ -443,7 +591,6 @@
             border-color: #a3acb5;
         }
 
-        /* Чекбокс и forgot */
         .checkbox-label {
             display: flex;
             align-items: center;
@@ -452,6 +599,7 @@
             color: #3a4148;
             font-weight: 450;
             cursor: pointer;
+            transition: color 0.3s ease;
         }
 
         .checkbox-label input {
@@ -459,6 +607,7 @@
             height: 18px;
             accent-color: #2c2f33;
             margin: 0;
+            outline: none !important;
         }
 
         .forgot-link {
@@ -468,7 +617,7 @@
             border-bottom: 1px dashed #b7c0c6;
             padding-bottom: 1px;
             font-size: 0.85rem;
-            transition: border-color 0.15s;
+            transition: border-color 0.15s, color 0.3s ease, border-bottom-color 0.3s ease;
             cursor: pointer;
         }
 
@@ -484,7 +633,6 @@
             margin: 0.8rem 0 1.5rem;
         }
 
-        /* Чекбокс условий */
         .terms-checkbox {
             display: flex;
             align-items: flex-start;
@@ -492,6 +640,7 @@
             margin: 1.2rem 0 1.5rem;
             font-size: 0.85rem;
             color: #3f474f;
+            transition: color 0.3s ease;
         }
 
         .terms-checkbox input {
@@ -500,6 +649,7 @@
             accent-color: #2c2f33;
             margin-top: 2px;
             flex-shrink: 0;
+            outline: none !important;
         }
 
         .terms-link {
@@ -507,7 +657,7 @@
             font-weight: 700;
             text-decoration: none;
             border-bottom: 1.5px solid #c2c9cf;
-            transition: border-color 0.15s;
+            transition: border-color 0.15s, color 0.3s ease, border-bottom-color 0.3s ease;
             cursor: pointer;
         }
 
@@ -515,7 +665,6 @@
             border-bottom-color: #1a1a1a;
         }
 
-        /* Ошибка */
         .error-message {
             background: #fdeded;
             border: 1px solid #f1d7d7;
@@ -533,7 +682,6 @@
             display: none;
         }
 
-        /* Точки */
         .decoration {
             display: flex;
             justify-content: center;
@@ -555,7 +703,6 @@
             background: #4e565d;
         }
 
-        /* Футер */
         .footer-links {
             max-width: 480px;
             width: 100%;
@@ -580,7 +727,7 @@
             color: #4a525a;
             text-decoration: none;
             border-bottom: 1px dashed #b7c0c6;
-            transition: border-color 0.15s;
+            transition: border-color 0.15s, color 0.3s ease, border-bottom-color 0.3s ease;
             cursor: pointer;
             white-space: nowrap;
         }
@@ -595,9 +742,9 @@
             color: #8f989f;
             letter-spacing: 0.5px;
             text-align: center;
+            transition: color 0.3s ease;
         }
 
-        /* Модалка */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -630,6 +777,7 @@
             overflow-y: auto;
             box-shadow: 0 20px 40px rgba(0,0,0,0.08);
             border: 1px solid #eaeef2;
+            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
         }
 
         .modal-title {
@@ -637,6 +785,7 @@
             font-weight: 650;
             margin-bottom: 0.75rem;
             color: #161616;
+            transition: color 0.3s ease;
         }
 
         .modal-subtitle {
@@ -645,6 +794,7 @@
             margin-top: 1.2rem;
             margin-bottom: 0.5rem;
             color: #1e1e1e;
+            transition: color 0.3s ease;
         }
 
         .modal-text {
@@ -652,6 +802,7 @@
             color: #4a525a;
             line-height: 1.5;
             margin-bottom: 0.75rem;
+            transition: color 0.3s ease;
         }
 
         .modal-list {
@@ -663,6 +814,7 @@
             font-size: 0.85rem;
             color: #4a525a;
             margin-bottom: 0.4rem;
+            transition: color 0.3s ease;
         }
 
         .modal-close {
@@ -678,15 +830,886 @@
             cursor: pointer;
             padding: 0.6rem 1.5rem;
             border-radius: 30px;
-            transition: background 0.15s;
+            transition: background 0.15s, background 0.3s ease;
             font-weight: 600;
+            outline: none !important;
         }
 
         .modal-close-btn:hover {
             background: #0c0f12;
         }
 
-        /* Адаптация под мобильные */
+        /* ========== СТИЛИ ДЛЯ НАСТРОЙКИ ПРОФИЛЯ ========== */
+        .profile-setup-container {
+            display: flex;
+            width: 100%;
+            position: relative;
+            overflow: visible;
+            min-height: 500px;
+        }
+
+        .profile-setup-main {
+            width: 100%;
+            transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+            will-change: transform;
+            padding-right: 0;
+        }
+
+        .profile-setup-main.with-preview {
+            transform: translateX(-30px);
+        }
+
+        .profile-preview-panel {
+            position: absolute;
+            top: 0;
+            right: -320px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            border-left: 1px solid #eaeef2;
+            padding: 1.5rem;
+            transition: right 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.03);
+            border-radius: 0 28px 28px 0;
+            overflow-y: auto;
+        }
+
+        .profile-preview-panel.active {
+            right: -40px;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .preview-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e1e1e;
+        }
+
+        .preview-close {
+            cursor: pointer;
+            color: #8e969e;
+            transition: color 0.15s;
+        }
+
+        .preview-close:hover {
+            color: #1e1e1e;
+        }
+
+        .preview-card {
+            background: #f9fbfc;
+            border-radius: 24px;
+            padding: 1.2rem;
+            border: 1px solid #eaeef2;
+        }
+
+        .preview-cover {
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .preview-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin-top: -30px;
+            margin-left: 1rem;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .preview-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            margin-left: 1rem;
+        }
+
+        .preview-nickname {
+            font-size: 0.8rem;
+            color: #6f767d;
+            margin-left: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .preview-bio {
+            font-size: 0.8rem;
+            color: #4a525a;
+            margin-left: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .preview-birthday {
+            font-size: 0.8rem;
+            color: #6f767d;
+            margin-left: 1rem;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .preview-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eaeef2;
+        }
+
+        .preview-stat {
+            flex: 1;
+            text-align: center;
+        }
+
+        .preview-stat-value {
+            font-weight: 700;
+            color: #1e1e1e;
+        }
+
+        .preview-stat-label {
+            font-size: 0.7rem;
+            color: #8e969e;
+        }
+
+        .preview-toggle-btn {
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 140px;
+            height: 44px;
+            background: white;
+            border: 1px solid #eaeef2;
+            border-radius: 22px 0 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 16px;
+            cursor: pointer;
+            color: #1e1e1e;
+            box-shadow: -4px 4px 12px rgba(0,0,0,0.02);
+            transition: all 0.25s;
+            z-index: 10;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .preview-toggle-btn:hover {
+            background: #f5f7f9;
+            box-shadow: -6px 6px 16px rgba(0,0,0,0.05);
+            right: -22px;
+        }
+
+        .preview-toggle-btn i {
+            transition: transform 0.25s;
+        }
+
+        .preview-toggle-btn.active i {
+            transform: rotate(180deg);
+        }
+
+        .avatar-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 110px;
+            height: 110px;
+        }
+
+        .avatar-preview {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #f2f5f7;
+            border: 3px solid #e4e8ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .avatar-preview:hover {
+            border-color: #a3acb5;
+            background: #eef2f5;
+        }
+
+        .avatar-preview i {
+            font-size: 2.5rem;
+            color: #8e969e;
+        }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-edit-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #1b1f23;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            font-size: 0.8rem;
+        }
+
+        .cover-section {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .cover-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #3d444a;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cover-preview {
+            width: 100%;
+            height: 130px;
+            background: #f2f5f7;
+            border: 2px dashed #c2c9cf;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #6f767d;
+            gap: 8px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .cover-preview:hover {
+            border-color: #8e969e;
+            background-color: #eef2f5;
+        }
+
+        .cover-preview i {
+            font-size: 2rem;
+            color: #8e969e;
+        }
+
+        .cover-preview.has-image i,
+        .cover-preview.has-image span {
+            display: none;
+        }
+
+        .avatar-preview.has-image i {
+            display: none;
+        }
+
+        .crop-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .crop-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .crop-container {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .crop-area {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .crop-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .crop-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .profile-setup-bio {
+            margin-bottom: 1.5rem;
+        }
+
+        .bio-textarea {
+            width: 100%;
+            border: 1.5px solid #e4e8ec;
+            border-radius: 20px;
+            padding: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            resize: vertical;
+            min-height: 80px;
+            background: #f9fbfc;
+            transition: border 0.15s ease, background 0.15s ease, color 0.3s ease;
+            outline: none !important;
+        }
+
+        .bio-textarea:focus {
+            border-color: #c0c8cf;
+            background: #ffffff;
+        }
+
+        /* ========== КАЛЕНДАРЬ ========== */
+        .birthday-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .birthday-input {
+            cursor: pointer;
+        }
+
+        .calendar-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 2500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .calendar-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .calendar-container {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            max-width: 350px;
+            width: 90%;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-year-month {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .calendar-nav-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .calendar-nav-btn:hover {
+            background: #f2f5f7;
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #6f767d;
+            margin-bottom: 0.5rem;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.15s;
+        }
+
+        .calendar-day:hover {
+            background: #f2f5f7;
+        }
+
+        .calendar-day.selected {
+            background: #1b1f23;
+            color: white;
+        }
+
+        .calendar-day.empty {
+            cursor: default;
+        }
+
+        .calendar-day.empty:hover {
+            background: transparent;
+        }
+
+        .calendar-years {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .calendar-year {
+            padding: 0.5rem;
+            text-align: center;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .calendar-year:hover {
+            background: #f2f5f7;
+        }
+
+        .calendar-year.selected {
+            background: #1b1f23;
+            color: white;
+        }
+
+        .profile-setup-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .skip-btn {
+            flex: 1;
+            background: transparent;
+            border: 1.5px solid #dee3e8;
+            color: #4a545c;
+            padding: 0.85rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+            outline: none !important;
+        }
+
+        .skip-btn:hover {
+            background: #f5f7f9;
+            border-color: #a3acb5;
+        }
+
+        .save-btn {
+            flex: 2;
+            background: #1b1f23;
+            border: 1px solid #1b1f23;
+            color: white;
+            padding: 0.85rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s, background 0.3s ease, border-color 0.3s ease;
+            outline: none !important;
+        }
+
+        .save-btn:hover {
+            background: #0c0f12;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4a545c;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #1e1e1e;
+        }
+
+        /* ========== ЗАГРУЗОЧНЫЙ ЭКРАН ========== */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.95);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-container {
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .loading-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            min-height: 60px;
+        }
+
+        .loading-icon {
+            font-size: 2.5rem;
+            color: #1b1f23;
+            animation: bounce 1.4s infinite;
+        }
+
+        .loading-icon:nth-child(1) { animation-delay: 0s; }
+        .loading-icon:nth-child(2) { animation-delay: 0.2s; }
+        .loading-icon:nth-child(3) { animation-delay: 0.4s; }
+        .loading-icon:nth-child(4) { animation-delay: 0.6s; }
+        .loading-icon:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .loading-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e1e1e;
+            margin-bottom: 2rem;
+            min-height: 72px;
+        }
+
+        .loading-progress {
+            width: 100%;
+            height: 8px;
+            background: #e4e8ec;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .loading-bar {
+            width: 0%;
+            height: 100%;
+            background: #1b1f23;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .loading-status {
+            font-size: 0.9rem;
+            color: #6f767d;
+        }
+
+        /* ========== СТИЛИ ДЛЯ КАСТОМИЗАЦИИ ========== */
+        .customize-section {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.2, 0.9, 0.3, 1), 
+                        opacity 0.4s ease,
+                        margin 0.4s ease;
+            margin: 0;
+            padding: 0;
+        }
+
+        .customize-section.visible {
+            max-height: 2000px;
+            opacity: 1;
+            margin: 0;
+            padding: 0;
+        }
+
+        .customize-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .customize-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #101010;
+            margin-bottom: 0.5rem;
+        }
+
+        .customize-sub {
+            font-size: 0.9rem;
+            color: #6f767d;
+        }
+
+        .settings-group {
+            margin-bottom: 2rem;
+        }
+
+        .settings-group-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e1e1e;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .theme-option {
+            background: #f9fbfc;
+            border: 1.5px solid #e4e8ec;
+            border-radius: 16px;
+            padding: 0.8rem 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s, background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .theme-option:hover {
+            border-color: #a3acb5;
+            background: #ffffff;
+        }
+
+        .theme-option.active {
+            border-color: #1b1f23;
+            background: #f2f5f7;
+        }
+
+        .theme-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+        }
+
+        .theme-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2a3138;
+        }
+
+        .emoji-style {
+            display: flex;
+            gap: 1rem;
+            background: #f9fbfc;
+            border-radius: 28px;
+            padding: 4px;
+            border: 1.5px solid #e4e8ec;
+        }
+
+        .emoji-option {
+            flex: 1;
+            padding: 0.6rem;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s, background 0.3s ease, color 0.3s ease;
+        }
+
+        .emoji-option.active {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .slider-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            background: #e4e8ec;
+            border-radius: 3px;
+            appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #1b1f23;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.15s, background 0.3s ease;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background: #0c0f12;
+        }
+
+        .wallpaper-upload {
+            border: 2px dashed #c2c9cf;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s, background 0.3s ease, border-color 0.3s ease;
+            background: #f9fbfc;
+        }
+
+        .wallpaper-upload:hover {
+            border-color: #8e969e;
+            background: #ffffff;
+        }
+
+        .wallpaper-upload i {
+            font-size: 2rem;
+            color: #8e969e;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-select {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .status-option {
+            flex: 1 1 calc(50% - 0.4rem);
+            background: #f9fbfc;
+            border: 1.5px solid #e4e8ec;
+            border-radius: 16px;
+            padding: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s, background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .status-option:hover {
+            border-color: #a3acb5;
+            background: #ffffff;
+        }
+
+        .status-option.active {
+            border-color: #1b1f23;
+            background: #f2f5f7;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-online { background: #34c759; }
+        .dot-away { background: #ff9f0a; }
+        .dot-dnd { background: #ff3b30; }
+        .dot-offline { background: #8e8e93; }
+
         @media (max-width: 480px) {
             body {
                 padding: 0.75rem;
@@ -729,6 +1752,22 @@
             .policy-links a {
                 white-space: normal;
             }
+            
+            .theme-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .profile-preview-panel.active {
+                right: -20px;
+                width: 240px;
+            }
+
+            .preview-toggle-btn {
+                width: 100px;
+                right: -10px;
+                font-size: 0.75rem;
+                padding-right: 8px;
+            }
         }
 
         @media (max-width: 360px) {
@@ -752,12 +1791,32 @@
                 gap: 0.5rem;
                 align-items: center;
             }
+            
+            .profile-setup-actions {
+                flex-direction: column;
+            }
+
+            .profile-preview-panel.active {
+                right: -10px;
+                width: 200px;
+                padding: 1rem;
+            }
+        }
+
+        .switch-prompt {
+            text-align: center;
+            color: #5a636b;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+            clear: both;
+            position: relative;
+            padding: 0.5rem 0;
         }
     </style>
 </head>
-<body>
-    <div class="auth-container">
-        <!-- Логотип -->
+<body class="theme-light">
+    <!-- ========== ГЛАВНЫЙ КОНТЕЙНЕР ========== -->
+    <div class="auth-container" id="authContainer">
         <div class="logo-section">
             <div class="cube-logo">
                 <div class="outer-cube"></div>
@@ -767,7 +1826,7 @@
             <span class="app-sub">messenger</span>
         </div>
 
-        <!-- Контейнер для плавного изменения высоты -->
+        <!-- Контейнер для форм -->
         <div class="form-container" id="formContainer">
             <!-- ========== ФОРМА ВХОДА ========== -->
             <div id="loginForm" class="form-wrapper visible-form">
@@ -779,13 +1838,17 @@
                     <span id="loginErrorText"></span>
                 </div>
 
+                <div id="loginPhoneError" class="error-message hidden">
+                    <i class="fas fa-circle-exclamation"></i>
+                    <span id="loginPhoneErrorText"></span>
+                </div>
+
                 <form id="loginFormElement">
-                    <!-- Табы -->
                     <div class="register-tabs">
-                        <button type="button" id="loginEmailTab" class="register-tab active" onclick="switchLoginMethod('email')">
+                        <button type="button" id="loginEmailTab" class="register-tab active">
                             <i class="fas fa-envelope"></i> Почта
                         </button>
-                        <button type="button" id="loginPhoneTab" class="register-tab" onclick="switchLoginMethod('phone')">
+                        <button type="button" id="loginPhoneTab" class="register-tab">
                             <i class="fas fa-phone"></i> Телефон
                         </button>
                     </div>
@@ -794,7 +1857,7 @@
                     <div id="loginEmailFields" class="field-group">
                         <div class="input-group">
                             <label class="input-label"><i class="fas fa-envelope"></i> Электронная почта</label>
-                            <div class="input-field">
+                            <div class="input-field" id="loginEmailField">
                                 <i class="fas fa-user"></i>
                                 <input type="email" id="loginEmail" placeholder="hello@cubex.me">
                             </div>
@@ -805,7 +1868,7 @@
                                 <i class="fas fa-key"></i>
                                 <div class="password-wrapper">
                                     <input type="password" id="loginPassword" class="password-input" placeholder="••••••••">
-                                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility('loginPassword', this)">
+                                    <button type="button" class="password-toggle">
                                         <i class="far fa-eye"></i>
                                     </button>
                                 </div>
@@ -817,7 +1880,7 @@
                                 <input type="checkbox" checked> 
                                 Запомнить
                             </label>
-                            <a href="#" class="forgot-link" onclick="openForgotPasswordModal(event)">Забыли пароль?</a>
+                            <a href="#" class="forgot-link" id="forgotPasswordLink">Забыли пароль?</a>
                         </div>
                         
                         <button type="submit" class="action-btn">
@@ -830,18 +1893,24 @@
                     <div id="loginPhoneFields" class="field-group hidden-field">
                         <div class="input-group">
                             <label class="input-label"><i class="fas fa-phone"></i> Номер телефона</label>
-                            <div class="input-field">
+                            <div class="input-field" id="loginPhoneField">
                                 <i class="fas fa-phone-alt"></i>
-                                <input type="tel" id="loginPhoneInput" placeholder="+7 (999) 123-45-67" oninput="formatPhoneNumber(this)" value="+7">
+                                <input type="tel" id="loginPhoneInput" placeholder="+7 (999) 123-45-67" value="+7">
+                            </div>
+                            <div id="loginPhoneErrorText" class="error-text hidden">
+                                <i class="fas fa-exclamation-circle"></i>
                             </div>
                         </div>
                         
                         <div id="phoneCodeSection" class="hidden-field">
                             <div class="input-group">
                                 <label class="input-label"><i class="fas fa-lock"></i> Код из SMS</label>
-                                <div class="input-field">
+                                <div class="input-field" id="phoneCodeField">
                                     <i class="fas fa-shield"></i>
                                     <input type="text" id="phoneCode" placeholder="••••••">
+                                </div>
+                                <div id="phoneCodeErrorText" class="error-text hidden">
+                                    <i class="fas fa-exclamation-circle"></i>
                                 </div>
                             </div>
                             <p id="phoneCodeHint" style="font-size: 0.75rem; color: #6f767d; margin: 0.25rem 0 1rem 0.5rem;">
@@ -849,14 +1918,13 @@
                             </p>
                         </div>
 
-                        <button type="button" id="sendCodeBtn" class="action-btn" onclick="requestPhoneCode()">
+                        <button type="button" id="sendCodeBtn" class="action-btn">
                             <span>Отправить код</span>
                             <i class="fas fa-paper-plane"></i>
                         </button>
                     </div>
                 </form>
 
-                <!-- Альтернативный вход -->
                 <div class="alt-auth">
                     <div id="googleLoginBtn" class="alt-btn">
                         <i class="fab fa-google"></i> Google
@@ -868,7 +1936,7 @@
 
                 <div class="switch-prompt">
                     <span>Нет аккаунта?</span>
-                    <span class="animated-link switch-link" onclick="showRegister()">Создать CubeX</span>
+                    <span class="animated-link switch-link" id="switchToRegisterBtn">Создать CubeX</span>
                 </div>
             </div>
 
@@ -878,10 +1946,10 @@
                 <div class="form-caption">Присоединяйся к CubeX — это быстро</div>
 
                 <div class="register-tabs">
-                    <button type="button" id="regEmailTab" class="register-tab active" onclick="switchRegisterMethod('email')">
+                    <button type="button" id="regEmailTab" class="register-tab active">
                         <i class="fas fa-envelope"></i> Почта
                     </button>
-                    <button type="button" id="regPhoneTab" class="register-tab" onclick="switchRegisterMethod('phone')">
+                    <button type="button" id="regPhoneTab" class="register-tab">
                         <i class="fas fa-phone"></i> Телефон
                     </button>
                 </div>
@@ -911,9 +1979,9 @@
                         
                         <div class="input-group">
                             <label class="input-label"><i class="fas fa-at"></i> Имя пользователя</label>
-                            <div class="input-field">
+                            <div class="input-field" id="usernameField">
                                 <i class="fas fa-hashtag"></i>
-                                <input type="text" id="username" placeholder="alex_cube" onblur="validateUsername()">
+                                <input type="text" id="username" placeholder="alex_cube">
                             </div>
                             <div id="usernameError" style="font-size: 0.7rem; color: #b15555; margin-left: 0.8rem; display: none;">
                                 <i class="fas fa-exclamation-circle"></i> Только латиница, цифры, _, 3-20 символов
@@ -924,7 +1992,7 @@
                             <label class="input-label"><i class="fas fa-envelope"></i> Электронная почта</label>
                             <div class="input-field">
                                 <i class="fas fa-envelope"></i>
-                                <input type="email" id="registerEmail" placeholder="hello@cubex.me" onblur="validateEmail()">
+                                <input type="email" id="registerEmail" placeholder="hello@cubex.me">
                             </div>
                             <div id="emailError" style="font-size: 0.7rem; color: #b15555; margin-left: 0.8rem; display: none;">
                                 <i class="fas fa-exclamation-circle"></i> Этот email уже используется
@@ -938,7 +2006,7 @@
                                     <i class="fas fa-key"></i>
                                     <div class="password-wrapper">
                                         <input type="password" id="registerPassword" class="password-input" placeholder="••••••••">
-                                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('registerPassword', this)">
+                                        <button type="button" class="password-toggle">
                                             <i class="far fa-eye"></i>
                                         </button>
                                     </div>
@@ -950,7 +2018,7 @@
                                     <i class="fas fa-key"></i>
                                     <div class="password-wrapper">
                                         <input type="password" id="confirmPassword" class="password-input" placeholder="••••••••">
-                                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('confirmPassword', this)">
+                                        <button type="button" class="password-toggle">
                                             <i class="far fa-eye"></i>
                                         </button>
                                     </div>
@@ -960,7 +2028,7 @@
                         
                         <label class="terms-checkbox">
                             <input type="checkbox" id="termsCheckbox" checked>
-                            <span>Я принимаю <a href="#" class="terms-link" onclick="openTermsModal(event)">Условия использования</a> и <a href="#" class="terms-link" onclick="openPrivacyModal(event)">Политику конфиденциальности</a> CubeX</span>
+                            <span>Я принимаю <a href="#" class="terms-link" id="termsLink">Условия использования</a> и <a href="#" class="terms-link" id="privacyLink">Политику конфиденциальности</a> CubeX</span>
                         </label>
                         
                         <button type="submit" class="action-btn">
@@ -969,22 +2037,28 @@
                         </button>
                     </div>
 
-                    <!-- ТЕЛЕФОН (ТОЛЬКО КОД, БЕЗ КНОПКИ СОЗДАНИЯ) -->
+                    <!-- ТЕЛЕФОН -->
                     <div id="regPhoneFields" class="field-group hidden-field">
                         <div class="input-group">
                             <label class="input-label"><i class="fas fa-phone"></i> Номер телефона</label>
-                            <div class="input-field">
+                            <div class="input-field" id="registerPhoneField">
                                 <i class="fas fa-phone-alt"></i>
-                                <input type="tel" id="registerPhone" placeholder="+7 (999) 123-45-67" oninput="formatPhoneNumber(this)" value="+7">
+                                <input type="tel" id="registerPhone" placeholder="+7 (999) 123-45-67" value="+7">
+                            </div>
+                            <div id="registerPhoneErrorText" class="error-text hidden">
+                                <i class="fas fa-exclamation-circle"></i>
                             </div>
                         </div>
                         
                         <div id="regPhoneCodeSection" class="hidden-field">
                             <div class="input-group">
                                 <label class="input-label"><i class="fas fa-lock"></i> Код подтверждения</label>
-                                <div class="input-field">
+                                <div class="input-field" id="registerPhoneCodeField">
                                     <i class="fas fa-shield"></i>
                                     <input type="text" id="registerPhoneCode" placeholder="••••••">
+                                </div>
+                                <div id="registerPhoneCodeErrorText" class="error-text hidden">
+                                    <i class="fas fa-exclamation-circle"></i>
                                 </div>
                             </div>
                             <p id="regPhoneCodeHint" style="font-size: 0.75rem; color: #6f767d; margin: 0.25rem 0 1rem 0.5rem;">
@@ -992,14 +2066,14 @@
                             </p>
                         </div>
                         
-                        <button type="button" id="sendRegCodeBtn" class="action-btn" onclick="requestRegisterCode()">
+                        <button type="button" id="sendRegCodeBtn" class="action-btn">
                             <span>Отправить код</span>
                             <i class="fas fa-paper-plane"></i>
                         </button>
                         
                         <label class="terms-checkbox" style="margin-top: 1rem;">
                             <input type="checkbox" id="termsCheckboxPhone" checked>
-                            <span>Я принимаю <a href="#" class="terms-link" onclick="openTermsModal(event)">Условия использования</a> и <a href="#" class="terms-link" onclick="openPrivacyModal(event)">Политику конфиденциальности</a> CubeX</span>
+                            <span>Я принимаю <a href="#" class="terms-link">Условия использования</a> и <a href="#" class="terms-link">Политику конфиденциальности</a> CubeX</span>
                         </label>
                     </div>
                 </form>
@@ -1015,7 +2089,7 @@
 
                 <div class="switch-prompt">
                     <span>Уже есть аккаунт?</span>
-                    <span class="animated-link switch-link" onclick="showLogin()">Войти</span>
+                    <span class="animated-link switch-link" id="switchToLoginBtn">Войти</span>
                 </div>
             </div>
         </div>
@@ -1027,25 +2101,25 @@
         </div>
     </div>
 
-    <!-- Футер -->
+    <!-- ========== ФУТЕР ========== -->
     <div class="footer-links">
         <div class="policy-links">
-            <a href="#" onclick="openTermsModal(event)">Условия пользования</a>
+            <a href="#" id="footerTermsLink">Условия пользования</a>
             <span style="color: #c0c8cf;">|</span>
-            <a href="#" onclick="openPrivacyModal(event)">Политика конфиденциальности</a>
+            <a href="#" id="footerPrivacyLink">Политика конфиденциальности</a>
         </div>
         <div class="copyright">
             © 2026 CubeX LLC. Все права защищены.
         </div>
     </div>
 
-    <!-- МОДАЛКА ВОССТАНОВЛЕНИЯ -->
+    <!-- ========== МОДАЛКА ВОССТАНОВЛЕНИЯ ========== -->
     <div id="forgotPasswordModal" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-title">Восстановление доступа</div>
             <div class="modal-text" style="margin-bottom: 1.5rem;">Выберите способ получения кода</div>
             
-            <div class="modal-option" style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1.5px solid #e4e8ec; border-radius: 20px; margin-bottom: 1rem; cursor: pointer; transition: all 0.15s;" onclick="sendResetCode('email')" onmouseover="this.style.borderColor='#a3acb5'; this.style.background='#f9fbfc'" onmouseout="this.style.borderColor='#e4e8ec'; this.style.background='transparent'">
+            <div class="modal-option" style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1.5px solid #e4e8ec; border-radius: 20px; margin-bottom: 1rem; cursor: pointer; transition: all 0.15s;" id="resetEmailOption">
                 <i class="fas fa-envelope" style="font-size: 1.2rem; color: #4a545c; width: 28px;"></i>
                 <div>
                     <div style="font-weight: 600; color: #1e1e1e;">Отправить код на почту</div>
@@ -1053,7 +2127,7 @@
                 </div>
             </div>
             
-            <div class="modal-option" style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1.5px solid #e4e8ec; border-radius: 20px; margin-bottom: 1.5rem; cursor: pointer; transition: all 0.15s;" onclick="sendResetCode('phone')" onmouseover="this.style.borderColor='#a3acb5'; this.style.background='#f9fbfc'" onmouseout="this.style.borderColor='#e4e8ec'; this.style.background='transparent'">
+            <div class="modal-option" style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1.5px solid #e4e8ec; border-radius: 20px; margin-bottom: 1.5rem; cursor: pointer; transition: all 0.15s;" id="resetPhoneOption">
                 <i class="fas fa-phone" style="font-size: 1.2rem; color: #4a545c; width: 28px;"></i>
                 <div>
                     <div style="font-weight: 600; color: #1e1e1e;">Отправить код на номер</div>
@@ -1062,12 +2136,12 @@
             </div>
             
             <div class="modal-close">
-                <button class="modal-close-btn" onclick="closeForgotPasswordModal()">Закрыть</button>
+                <button class="modal-close-btn" id="closeForgotModalBtn">Закрыть</button>
             </div>
         </div>
     </div>
 
-    <!-- МОДАЛКА ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ -->
+    <!-- ========== МОДАЛКА ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ ========== -->
     <div id="privacyModal" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-title">Политика конфиденциальности</div>
@@ -1123,12 +2197,12 @@
             </div>
             
             <div class="modal-close">
-                <button class="modal-close-btn" onclick="closePrivacyModal()">Закрыть</button>
+                <button class="modal-close-btn" id="closePrivacyModalBtn">Закрыть</button>
             </div>
         </div>
     </div>
 
-    <!-- МОДАЛКА УСЛОВИЙ ПОЛЬЗОВАНИЯ -->
+    <!-- ========== МОДАЛКА УСЛОВИЙ ПОЛЬЗОВАНИЯ ========== -->
     <div id="termsModal" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-title">Условия пользования</div>
@@ -1194,650 +2268,1562 @@
             </div>
             
             <div class="modal-close">
-                <button class="modal-close-btn" onclick="closeTermsModal()">Закрыть</button>
+                <button class="modal-close-btn" id="closeTermsModalBtn">Закрыть</button>
             </div>
         </div>
     </div>
 
+    <!-- ========== МОДАЛКА НАСТРОЙКИ ПРОФИЛЯ ========== -->
+    <div id="profileSetupModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 650px; padding: 1.5rem;">
+            <div class="back-btn" id="profileBackBtn">
+                <i class="fas fa-arrow-left"></i> Назад
+            </div>
+            <div class="profile-setup-container">
+                <!-- Основная часть настройки -->
+                <div class="profile-setup-main" id="profileSetupMain">
+                    <div class="profile-setup-header">
+                        <div class="profile-setup-title">Давайте настроим ваш профиль</div>
+                        <div class="profile-setup-sub">Сделайте его уникальным — как вы</div>
+                    </div>
+
+                    <!-- Аватар -->
+                    <div class="avatar-section">
+                        <div class="avatar-wrapper">
+                            <div class="avatar-preview" id="avatarUploadBtn">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="avatar-edit-badge">
+                                <i class="fas fa-pencil-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Обложка (за аватаркой) -->
+                    <div class="cover-section">
+                        <div class="cover-preview" id="coverUploadBtn">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                    </div>
+
+                    <!-- Имя и никнейм -->
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div class="input-group" style="flex: 1;">
+                            <label class="input-label"><i class="fas fa-user"></i> Имя</label>
+                            <div class="input-field">
+                                <i class="fas fa-circle-user"></i>
+                                <input type="text" id="profileName" placeholder="Алексей" value="Алексей">
+                            </div>
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label class="input-label"><i class="fas fa-at"></i> Никнейм</label>
+                            <div class="input-field" id="profileNicknameField">
+                                <i class="fas fa-hashtag"></i>
+                                <input type="text" id="profileNickname" placeholder="alex_cube" value="alex_cube">
+                            </div>
+                            <div id="profileNicknameError" class="error-text hidden">
+                                <i class="fas fa-exclamation-circle"></i> Никнейм уже занят
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- День рождения -->
+                    <div class="birthday-section">
+                        <label class="input-label"><i class="fas fa-cake-candles"></i> День рождения</label>
+                        <div class="input-field birthday-input" id="birthdayField">
+                            <i class="fas fa-calendar"></i>
+                            <input type="text" id="birthdayDisplay" placeholder="Выберите дату" readonly>
+                        </div>
+                    </div>
+
+                    <!-- О себе -->
+                    <div class="profile-setup-bio">
+                        <label class="input-label"><i class="fas fa-info-circle"></i> О себе</label>
+                        <textarea class="bio-textarea" id="profileBio" placeholder="Расскажите немного о себе..."></textarea>
+                    </div>
+
+                    <div class="profile-setup-actions">
+                        <button class="skip-btn" id="skipProfileBtn">
+                            <span>Пропустить</span>
+                        </button>
+                        <button class="save-btn" id="saveProfileBtn">
+                            <span>Продолжить</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Кнопка предпросмотра -->
+                <div class="preview-toggle-btn" id="previewToggleBtn">
+                    <span>Предпросмотр</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <!-- Панель предпросмотра -->
+                <div class="profile-preview-panel" id="previewPanel">
+                    <div class="preview-header">
+                        <span class="preview-title">Предпросмотр профиля</span>
+                        <i class="fas fa-times preview-close" id="previewCloseBtn"></i>
+                    </div>
+                    <div class="preview-card">
+                        <div class="preview-cover" id="previewCover" style="background: linear-gradient(45deg, #667eea, #764ba2);"></div>
+                        <div class="preview-avatar" id="previewAvatar"></div>
+                        <div class="preview-name" id="previewName">Алексей</div>
+                        <div class="preview-nickname" id="previewNickname">@alex_cube</div>
+                        <div class="preview-bio" id="previewBio"></div>
+                        <div class="preview-birthday" id="previewBirthday">
+                            <i class="fas fa-cake-candles"></i> 
+                            <span id="previewBirthdayText"></span>
+                        </div>
+                        <div class="preview-stats">
+                            <div class="preview-stat">
+                                <div class="preview-stat-value">0</div>
+                                <div class="preview-stat-label">друзей</div>
+                            </div>
+                            <div class="preview-stat">
+                                <div class="preview-stat-value">0</div>
+                                <div class="preview-stat-label">чатов</div>
+                            </div>
+                            <div class="preview-stat">
+                                <div class="preview-stat-value">0</div>
+                                <div class="preview-stat-label">медиа</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== КАЛЕНДАРЬ ========== -->
+    <div id="calendarModal" class="calendar-modal">
+        <div class="calendar-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <div style="font-size: 1.2rem; font-weight: 700;">Выберите дату</div>
+                <i class="fas fa-times" style="cursor: pointer; color: #8e969e;" id="closeCalendarBtn"></i>
+            </div>
+            <div class="calendar-header">
+                <div class="calendar-year-month" id="calendarYearMonth">Март 2026</div>
+                <div class="calendar-nav">
+                    <div class="calendar-nav-btn" id="prevMonthBtn"><i class="fas fa-chevron-left"></i></div>
+                    <div class="calendar-nav-btn" id="nextMonthBtn"><i class="fas fa-chevron-right"></i></div>
+                </div>
+            </div>
+            <div class="calendar-weekdays">
+                <div>Пн</div>
+                <div>Вт</div>
+                <div>Ср</div>
+                <div>Чт</div>
+                <div>Пт</div>
+                <div>Сб</div>
+                <div>Вс</div>
+            </div>
+            <div class="calendar-days" id="calendarDays"></div>
+            <div style="margin-top: 1.5rem;">
+                <div style="font-weight: 600; margin-bottom: 0.5rem;">Год</div>
+                <div class="calendar-years" id="calendarYears"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== МОДАЛКА КАСТОМИЗАЦИИ ========== -->
+    <div id="customizeModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="back-btn" id="customizeBackBtn">
+                <i class="fas fa-arrow-left"></i> Назад
+            </div>
+            <div class="customize-header">
+                <div class="customize-title">Приукрасим мессенджер?</div>
+                <div class="customize-sub">Настройте внешний вид под себя</div>
+            </div>
+
+            <!-- Тема -->
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="fas fa-palette"></i> Тема оформления
+                </div>
+                <div class="theme-grid">
+                    <div class="theme-option" data-theme="light">
+                        <div class="theme-color" style="background: #ffffff; border: 2px solid #e4e8ec;"></div>
+                        <div class="theme-name">Светлая</div>
+                    </div>
+                    <div class="theme-option" data-theme="dark">
+                        <div class="theme-color" style="background: #1c1c1e; border: 2px solid #3a3a3c;"></div>
+                        <div class="theme-name">Тёмная</div>
+                    </div>
+                    <div class="theme-option" data-theme="aqua">
+                        <div class="theme-color" style="background: linear-gradient(145deg, #6ab7ff, #00b8d4);"></div>
+                        <div class="theme-name">Аква</div>
+                    </div>
+                    <div class="theme-option" data-theme="sun">
+                        <div class="theme-color" style="background: linear-gradient(145deg, #ffb74d, #ff9800);"></div>
+                        <div class="theme-name">Солнце</div>
+                    </div>
+                    <div class="theme-option" data-theme="scarlet">
+                        <div class="theme-color" style="background: linear-gradient(145deg, #ff5252, #d32f2f);"></div>
+                        <div class="theme-name">Алый</div>
+                    </div>
+                    <div class="theme-option" data-theme="purple">
+                        <div class="theme-color" style="background: linear-gradient(145deg, #ba68c8, #7b1fa2);"></div>
+                        <div class="theme-name">Пурпурный</div>
+                    </div>
+                    <div class="theme-option" data-theme="space">
+                        <div class="theme-color" style="background: linear-gradient(145deg, #ffffff, #000000);"></div>
+                        <div class="theme-name">Космос</div>
+                    </div>
+                    <div class="theme-option" data-theme="cubex">
+                        <div class="theme-color" style="background: linear-gradient(145deg, #1e1e1e, #6b46c1);"></div>
+                        <div class="theme-name">CubeX</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Стиль эмодзи -->
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="fas fa-smile"></i> Стиль эмодзи
+                </div>
+                <div class="emoji-style">
+                    <div class="emoji-option active" data-emoji="android">
+                        <i class="fab fa-android"></i> Android
+                    </div>
+                    <div class="emoji-option" data-emoji="apple">
+                        <i class="fab fa-apple"></i> Apple
+                    </div>
+                </div>
+            </div>
+
+            <!-- Размер шрифта -->
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="fas fa-text-height"></i> Размер шрифта
+                </div>
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <span>12px</span>
+                        <span id="fontSizeValue">16px</span>
+                        <span>20px</span>
+                    </div>
+                    <input type="range" min="12" max="20" value="16" class="slider" id="fontSizeSlider">
+                </div>
+            </div>
+
+            <!-- Закругление -->
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="fas fa-circle"></i> Закругление интерфейса
+                </div>
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <span>0</span>
+                        <span id="radiusValue">8</span>
+                        <span>15</span>
+                    </div>
+                    <input type="range" min="0" max="15" value="8" class="slider" id="radiusSlider">
+                </div>
+            </div>
+
+            <!-- Ночная тема -->
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="fas fa-moon"></i> Авто-тема
+                </div>
+                <label class="checkbox-label" style="margin-left: 0.5rem;">
+                    <input type="checkbox" id="nightThemeCheckbox">
+                    <span>Автоматически включать тёмную тему ночью</span>
+                </label>
+            </div>
+
+            <!-- Обои -->
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="fas fa-image"></i> Обои чатов
+                </div>
+                <div class="wallpaper-upload" id="wallpaperUploadBtn">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <div style="font-size: 0.85rem;">Нажмите, чтобы загрузить обои</div>
+                </div>
+            </div>
+
+            <!-- Статус -->
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="fas fa-circle"></i> Показывать статус
+                </div>
+                <div class="status-select">
+                    <div class="status-option active" data-status="online">
+                        <span class="status-dot dot-online"></span>
+                        В сети
+                    </div>
+                    <div class="status-option" data-status="away">
+                        <span class="status-dot dot-away"></span>
+                        Отошёл
+                    </div>
+                    <div class="status-option" data-status="dnd">
+                        <span class="status-dot dot-dnd"></span>
+                        Не беспокоить
+                    </div>
+                    <div class="status-option" data-status="offline">
+                        <span class="status-dot dot-offline"></span>
+                        Не в сети
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-setup-actions" style="margin-top: 2rem;">
+                <button class="skip-btn" id="skipCustomizeBtn">
+                    <span>Пропустить</span>
+                </button>
+                <button class="save-btn" id="saveCustomizeBtn">
+                    <span>Применить</span>
+                    <i class="fas fa-check"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== МОДАЛКА ОБРЕЗКИ ИЗОБРАЖЕНИЯ ========== -->
+    <div id="cropModal" class="crop-modal">
+        <div class="crop-container">
+            <div style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;">Обрезка изображения</div>
+            <div class="crop-area" id="cropArea">
+                <img id="cropImage" class="crop-image" src="" alt="Обрезка">
+            </div>
+            <div class="crop-controls">
+                <button class="skip-btn" style="flex: 1;" id="cropCancelBtn">Отмена</button>
+                <button class="save-btn" style="flex: 1;" id="cropApplyBtn">Применить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ЗАГРУЗОЧНЫЙ ЭКРАН ========== -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-container">
+            <div class="loading-icons" id="loadingIcons">
+                <i class="fas fa-cube loading-icon"></i>
+                <i class="fas fa-paint-brush loading-icon"></i>
+                <i class="fas fa-magic loading-icon"></i>
+                <i class="fas fa-sparkles loading-icon"></i>
+                <i class="fas fa-check-circle loading-icon"></i>
+            </div>
+            <div class="loading-text" id="loadingText">Настраиваем мессенджер под вас</div>
+            <div class="loading-progress">
+                <div class="loading-bar" id="loadingBar"></div>
+            </div>
+            <div class="loading-status" id="loadingStatus">0%</div>
+        </div>
+    </div>
+
     <script>
-        // ========== БАЗА ДАННЫХ ==========
-        const usersDB = {
-            emails: ['alex@cubex.me', 'demo@cubex.me', 'test@example.com'],
-            phones: ['+7 (900) 123-45-67', '+7 (999) 888-77-66'],
-            usernames: ['alex_cube', 'demo_user', 'test123']
-        };
+        (function() {
+            "use strict";
 
-        // ========== ГЛАЗИК ==========
-        window.togglePasswordVisibility = function(inputId, btn) {
-            const input = document.getElementById(inputId);
-            const icon = btn.querySelector('i');
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                input.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
-        };
+            // ========== БАЗА ДАННЫХ ==========
+            const usersDB = {
+                emails: ['alex@cubex.me', 'demo@cubex.me', 'test@example.com'],
+                phones: ['+7 (900) 123-45-67', '+7 (999) 888-77-66'],
+                usernames: ['alex_cube', 'demo_user', 'test123']
+            };
 
-        // ========== ФОРМАТИРОВАНИЕ ТЕЛЕФОНА ==========
-        window.formatPhoneNumber = function(input) {
-            if (!input) return;
-            
-            let value = input.value.replace(/\D/g, '');
-            
-            if (value.length === 0) {
-                input.value = '+7';
-                return;
-            }
-            
-            if (value.startsWith('7')) {
-                value = value.substring(1);
-            }
-            if (value.startsWith('8')) {
-                value = value.substring(1);
-            }
-            
-            let formatted = '+7';
-            
-            if (value.length > 0) {
-                formatted += ' (';
-                formatted += value.substring(0, Math.min(3, value.length));
-                if (value.length >= 3) {
-                    formatted += ')';
-                }
-            }
-            if (value.length > 3) {
-                formatted += ' ' + value.substring(3, Math.min(6, value.length));
-            }
-            if (value.length > 6) {
-                formatted += '-' + value.substring(6, Math.min(8, value.length));
-            }
-            if (value.length > 8) {
-                formatted += '-' + value.substring(8, Math.min(10, value.length));
-            }
-            
-            input.value = formatted;
-            
-            setTimeout(() => {
-                input.selectionStart = input.selectionEnd = input.value.length;
-            }, 0);
-        };
-
-        // ========== ИДЕАЛЬНЫЕ ПЛАВНЫЕ ПЕРЕХОДЫ ==========
-        window.showLogin = function() {
+            // ========== ЭЛЕМЕНТЫ ==========
             const loginForm = document.getElementById('loginForm');
             const registerForm = document.getElementById('registerForm');
             const formContainer = document.getElementById('formContainer');
-            
-            // Скрываем регистрацию
-            registerForm.classList.remove('visible-form');
-            registerForm.classList.add('hidden-form');
-            
-            // Показываем вход
-            setTimeout(() => {
+            const authContainer = document.getElementById('authContainer');
+            const body = document.body;
+
+            // ========== ПЛАВНАЯ ПОДСТРОЙКА ВЫСОТЫ ==========
+            function adjustHeight() {
+                const visibleForm = loginForm.classList.contains('visible-form') ? loginForm : registerForm;
+                
+                formContainer.style.minHeight = 'auto';
+                authContainer.style.height = 'auto';
+                
+                const height = visibleForm.offsetHeight + 180;
+                
+                authContainer.style.height = height + 'px';
+                formContainer.style.minHeight = visibleForm.offsetHeight + 'px';
+            }
+
+            // ========== ПЕРЕКЛЮЧЕНИЕ ФОРМ ==========
+            window.showLogin = function() {
+                if (loginForm.classList.contains('visible-form')) return;
+                
+                registerForm.classList.remove('visible-form');
+                registerForm.classList.add('hidden-form');
+                
                 loginForm.classList.remove('hidden-form');
                 loginForm.classList.add('visible-form');
-                // Подгоняем высоту контейнера
-                setTimeout(() => {
-                    formContainer.style.minHeight = loginForm.offsetHeight + 'px';
-                }, 50);
-            }, 30);
-            
-            document.getElementById('loginError').classList.add('hidden');
-        };
+                
+                setTimeout(adjustHeight, 20);
+                
+                clearLoginErrors();
+            };
 
-        window.showRegister = function() {
-            const loginForm = document.getElementById('loginForm');
-            const registerForm = document.getElementById('registerForm');
-            const formContainer = document.getElementById('formContainer');
-            
-            // Скрываем вход
-            loginForm.classList.remove('visible-form');
-            loginForm.classList.add('hidden-form');
-            
-            // Показываем регистрацию
-            setTimeout(() => {
+            window.showRegister = function() {
+                if (registerForm.classList.contains('visible-form')) return;
+                
+                loginForm.classList.remove('visible-form');
+                loginForm.classList.add('hidden-form');
+                
                 registerForm.classList.remove('hidden-form');
                 registerForm.classList.add('visible-form');
-                // Подгоняем высоту контейнера
-                setTimeout(() => {
-                    formContainer.style.minHeight = registerForm.offsetHeight + 'px';
-                }, 50);
-            }, 30);
-            
-            switchRegisterMethod('email');
-        };
-
-        // ========== МЕТОД ВХОДА ==========
-        window.switchLoginMethod = function(method) {
-            const emailFields = document.getElementById('loginEmailFields');
-            const phoneFields = document.getElementById('loginPhoneFields');
-            const emailTab = document.getElementById('loginEmailTab');
-            const phoneTab = document.getElementById('loginPhoneTab');
-            const formContainer = document.getElementById('formContainer');
-
-            if (method === 'email') {
-                emailFields.classList.remove('hidden-field');
-                phoneFields.classList.add('hidden-field');
-                emailTab.classList.add('active');
-                phoneTab.classList.remove('active');
                 
-                // Сброс состояния телефона
-                const codeSection = document.getElementById('phoneCodeSection');
-                codeSection.classList.add('hidden-field');
-                document.getElementById('sendCodeBtn').classList.remove('hidden-field');
-                
-                // Удаляем кнопку подтверждения если есть
-                const confirmBtn = document.getElementById('confirmCodeBtn');
-                if (confirmBtn) confirmBtn.remove();
-                
-            } else {
-                emailFields.classList.add('hidden-field');
-                phoneFields.classList.remove('hidden-field');
-                emailTab.classList.remove('active');
-                phoneTab.classList.add('active');
-                
-                // Сброс
-                document.getElementById('phoneCodeSection').classList.add('hidden-field');
-                document.getElementById('sendCodeBtn').classList.remove('hidden-field');
-                
-                // Удаляем кнопку подтверждения если есть
-                const confirmBtn = document.getElementById('confirmCodeBtn');
-                if (confirmBtn) confirmBtn.remove();
-            }
-            
-            // Подгоняем высоту
-            setTimeout(() => {
-                const loginForm = document.getElementById('loginForm');
-                formContainer.style.minHeight = loginForm.offsetHeight + 'px';
-            }, 350);
-        };
-
-        // ========== ПЕРЕКЛЮЧЕНИЕ ТИПА РЕГИСТРАЦИИ ==========
-        window.switchRegisterMethod = function(method) {
-            const emailFields = document.getElementById('regEmailFields');
-            const phoneFields = document.getElementById('regPhoneFields');
-            const emailTab = document.getElementById('regEmailTab');
-            const phoneTab = document.getElementById('regPhoneTab');
-            const formContainer = document.getElementById('formContainer');
-
-            if (method === 'email') {
-                emailFields.classList.remove('hidden-field');
-                phoneFields.classList.add('hidden-field');
-                emailTab.classList.add('active');
-                phoneTab.classList.remove('active');
-            } else {
-                emailFields.classList.add('hidden-field');
-                phoneFields.classList.remove('hidden-field');
-                emailTab.classList.remove('active');
-                phoneTab.classList.add('active');
-                
-                // Сброс состояния
-                document.getElementById('regPhoneCodeSection').classList.add('hidden-field');
-                document.getElementById('sendRegCodeBtn').classList.remove('hidden-field');
-            }
-            
-            // Подгоняем высоту
-            setTimeout(() => {
-                const registerForm = document.getElementById('registerForm');
-                formContainer.style.minHeight = registerForm.offsetHeight + 'px';
-            }, 350);
-        };
-
-        // ========== ГЕНЕРАЦИЯ КОДА ==========
-        window.generateCode = function() {
-            return Math.floor(100000 + Math.random() * 900000).toString();
-        };
-
-        // ========== ОТПРАВКА SMS ==========
-        window.sendRealSms = function(phone, code) {
-            console.log(`📱 SMS для ${phone}: код ${code}`);
-            
-            const notification = document.createElement('div');
-            notification.style.position = 'fixed';
-            notification.style.bottom = '80px';
-            notification.style.left = '50%';
-            notification.style.transform = 'translateX(-50%)';
-            notification.style.background = '#1b1f23';
-            notification.style.color = 'white';
-            notification.style.padding = '0.8rem 1.5rem';
-            notification.style.borderRadius = '30px';
-            notification.style.fontSize = '0.9rem';
-            notification.style.zIndex = '1001';
-            notification.style.boxShadow = '0 8px 20px rgba(0,0,0,0.15)';
-            notification.style.border = '1px solid #3a3a3a';
-            notification.innerHTML = `<i class="fas fa-paper-plane" style="margin-right: 8px;"></i> 📨 CubeX: Ваш код подтверждения: <strong>${code}</strong>`;
-            
-            document.body.appendChild(notification);
-            
-            setTimeout(() => {
-                notification.style.opacity = '0';
-                notification.style.transition = 'opacity 0.3s';
-                setTimeout(() => notification.remove(), 300);
-            }, 8000);
-            
-            window.lastSentCode = code;
-            return code;
-        };
-
-        // ========== ЗАПРОС КОДА ДЛЯ ВХОДА ==========
-        window.requestPhoneCode = function() {
-            const phoneInput = document.getElementById('loginPhoneInput');
-            if (!phoneInput) return;
-            
-            const phone = phoneInput.value.trim();
-            
-            if (!phone || phone === '+7' || phone === '+7 ()' || phone.length < 10) {
-                alert('Введите корректный номер телефона');
-                return;
-            }
-            
-            if (!usersDB.phones.includes(phone)) {
-                alert('❌ Номер не зарегистрирован в CubeX');
-                return;
-            }
-            
-            const code = generateCode();
-            sendRealSms(phone, code);
-            
-            const codeSection = document.getElementById('phoneCodeSection');
-            codeSection.classList.remove('hidden-field');
-            
-            const hint = document.getElementById('phoneCodeHint');
-            hint.innerHTML = `<i class="fas fa-check-circle"></i> Код отправлен на ${phone}`;
-            
-            document.getElementById('sendCodeBtn').classList.add('hidden-field');
-            
-            // Добавляем кнопку подтверждения
-            const phoneFields = document.getElementById('loginPhoneFields');
-            const existingConfirmBtn = document.getElementById('confirmCodeBtn');
-            
-            if (!existingConfirmBtn) {
-                const confirmBtn = document.createElement('button');
-                confirmBtn.type = 'button';
-                confirmBtn.id = 'confirmCodeBtn';
-                confirmBtn.className = 'action-btn';
-                confirmBtn.style.marginTop = '0.5rem';
-                confirmBtn.innerHTML = '<span>Подтвердить код</span> <i class="fas fa-check"></i>';
-                confirmBtn.onclick = function() {
-                    const enteredCode = document.getElementById('phoneCode').value.trim();
-                    if (enteredCode === window.lastSentCode) {
-                        alert('✅ Вход выполнен!');
-                    } else {
-                        alert('❌ Неверный код');
-                    }
-                };
-                phoneFields.appendChild(confirmBtn);
-            }
-            
-            // Подгоняем высоту
-            setTimeout(() => {
-                const formContainer = document.getElementById('formContainer');
-                const loginForm = document.getElementById('loginForm');
-                formContainer.style.minHeight = loginForm.offsetHeight + 'px';
-            }, 350);
-        };
-
-        // ========== ЗАПРОС КОДА ДЛЯ РЕГИСТРАЦИИ ==========
-        window.requestRegisterCode = function() {
-            const phoneInput = document.getElementById('registerPhone');
-            if (!phoneInput) return;
-            
-            const phone = phoneInput.value.trim();
-            
-            if (!phone || phone === '+7' || phone === '+7 ()' || phone.length < 10) {
-                alert('Введите корректный номер телефона');
-                return;
-            }
-            
-            if (usersDB.phones.includes(phone)) {
-                alert('❌ Этот номер уже зарегистрирован');
-                return;
-            }
-            
-            const code = generateCode();
-            sendRealSms(phone, code);
-            
-            const codeSection = document.getElementById('regPhoneCodeSection');
-            codeSection.classList.remove('hidden-field');
-            
-            const hint = document.getElementById('regPhoneCodeHint');
-            hint.innerHTML = `<i class="fas fa-check-circle"></i> Код отправлен на ${phone}`;
-            
-            document.getElementById('sendRegCodeBtn').classList.add('hidden-field');
-            
-            // АВТОМАТИЧЕСКОЕ СОЗДАНИЕ АККАУНТА ПРИ ВВОДЕ КОДА
-            const codeInput = document.getElementById('registerPhoneCode');
-            
-            // Удаляем старый обработчик
-            const newCodeInput = codeInput.cloneNode(true);
-            codeInput.parentNode.replaceChild(newCodeInput, codeInput);
-            
-            newCodeInput.id = 'registerPhoneCode';
-            newCodeInput.placeholder = '••••••';
-            
-            newCodeInput.onchange = function() {
-                const enteredCode = this.value.trim();
-                if (enteredCode === window.lastSentCode) {
-                    // Создаём аккаунт
-                    usersDB.phones.push(phone);
-                    alert('✅ Аккаунт успешно создан!');
-                    showLogin();
-                    switchLoginMethod('phone');
-                    document.getElementById('loginPhoneInput').value = phone;
-                }
+                setTimeout(adjustHeight, 20);
+                switchRegisterMethod('email');
+                clearRegisterErrors();
             };
-            
-            newCodeInput.onkeypress = function(e) {
-                if (e.key === 'Enter') {
+
+            // ========== ОЧИСТКА ОШИБОК ==========
+            function clearLoginErrors() {
+                const errorDiv = document.getElementById('loginError');
+                if (errorDiv) errorDiv.classList.add('hidden');
+                
+                const phoneErrorDiv = document.getElementById('loginPhoneError');
+                if (phoneErrorDiv) phoneErrorDiv.classList.add('hidden');
+                
+                document.getElementById('loginPhoneField').classList.remove('error-field');
+                document.getElementById('loginPhoneErrorText').classList.add('hidden');
+                
+                document.getElementById('phoneCodeField').classList.remove('error-field');
+                document.getElementById('phoneCodeErrorText').classList.add('hidden');
+                
+                document.getElementById('loginEmailField').classList.remove('error-field');
+            }
+
+            function clearRegisterErrors() {
+                document.getElementById('registerPhoneField').classList.remove('error-field');
+                document.getElementById('registerPhoneErrorText').classList.add('hidden');
+                
+                document.getElementById('registerPhoneCodeField').classList.remove('error-field');
+                document.getElementById('registerPhoneCodeErrorText').classList.add('hidden');
+                
+                document.getElementById('usernameField').classList.remove('error-field');
+                document.getElementById('usernameError').style.display = 'none';
+            }
+
+            // ========== ПРОВЕРКА ТЕЛЕФОНА ==========
+            function validatePhone(phone) {
+                const phoneRegex = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
+                return phoneRegex.test(phone);
+            }
+
+            // ========== ПЕРЕКЛЮЧЕНИЕ МЕТОДА ВХОДА ==========
+            window.switchLoginMethod = function(method) {
+                const emailFields = document.getElementById('loginEmailFields');
+                const phoneFields = document.getElementById('loginPhoneFields');
+                const emailTab = document.getElementById('loginEmailTab');
+                const phoneTab = document.getElementById('loginPhoneTab');
+
+                if (method === 'email') {
+                    emailFields.classList.remove('hidden-field');
+                    phoneFields.classList.add('hidden-field');
+                    emailTab.classList.add('active');
+                    phoneTab.classList.remove('active');
+                    
+                    const codeSection = document.getElementById('phoneCodeSection');
+                    if (codeSection) codeSection.classList.add('hidden-field');
+                    
+                    const sendCodeBtn = document.getElementById('sendCodeBtn');
+                    if (sendCodeBtn) sendCodeBtn.classList.remove('hidden-field');
+                    
+                    const confirmBtn = document.getElementById('confirmCodeBtn');
+                    if (confirmBtn) confirmBtn.remove();
+                    
+                    clearLoginErrors();
+                    
+                } else {
+                    emailFields.classList.add('hidden-field');
+                    phoneFields.classList.remove('hidden-field');
+                    emailTab.classList.remove('active');
+                    phoneTab.classList.add('active');
+                    
+                    const codeSection = document.getElementById('phoneCodeSection');
+                    if (codeSection) codeSection.classList.add('hidden-field');
+                    
+                    const sendCodeBtn = document.getElementById('sendCodeBtn');
+                    if (sendCodeBtn) sendCodeBtn.classList.remove('hidden-field');
+                    
+                    const confirmBtn = document.getElementById('confirmCodeBtn');
+                    if (confirmBtn) confirmBtn.remove();
+                    
+                    clearLoginErrors();
+                }
+                
+                setTimeout(adjustHeight, 350);
+            };
+
+            // ========== ПЕРЕКЛЮЧЕНИЕ МЕТОДА РЕГИСТРАЦИИ ==========
+            window.switchRegisterMethod = function(method) {
+                const emailFields = document.getElementById('regEmailFields');
+                const phoneFields = document.getElementById('regPhoneFields');
+                const emailTab = document.getElementById('regEmailTab');
+                const phoneTab = document.getElementById('regPhoneTab');
+
+                if (method === 'email') {
+                    emailFields.classList.remove('hidden-field');
+                    phoneFields.classList.add('hidden-field');
+                    emailTab.classList.add('active');
+                    phoneTab.classList.remove('active');
+                    clearRegisterErrors();
+                } else {
+                    emailFields.classList.add('hidden-field');
+                    phoneFields.classList.remove('hidden-field');
+                    emailTab.classList.remove('active');
+                    phoneTab.classList.add('active');
+                    
+                    const codeSection = document.getElementById('regPhoneCodeSection');
+                    if (codeSection) codeSection.classList.add('hidden-field');
+                    
+                    const sendRegCodeBtn = document.getElementById('sendRegCodeBtn');
+                    if (sendRegCodeBtn) sendRegCodeBtn.classList.remove('hidden-field');
+                    
+                    clearRegisterErrors();
+                }
+                
+                setTimeout(adjustHeight, 350);
+            };
+
+            // ========== ФОРМАТИРОВАНИЕ ТЕЛЕФОНА ==========
+            window.formatPhoneNumber = function(input) {
+                if (!input) return;
+                
+                let value = input.value.replace(/\D/g, '');
+                
+                if (value.length === 0) {
+                    input.value = '+7';
+                    return;
+                }
+                
+                if (value.startsWith('7')) {
+                    value = value.substring(1);
+                }
+                if (value.startsWith('8')) {
+                    value = value.substring(1);
+                }
+                
+                let formatted = '+7';
+                
+                if (value.length > 0) {
+                    formatted += ' (';
+                    formatted += value.substring(0, Math.min(3, value.length));
+                    if (value.length >= 3) {
+                        formatted += ')';
+                    }
+                }
+                if (value.length > 3) {
+                    formatted += ' ' + value.substring(3, Math.min(6, value.length));
+                }
+                if (value.length > 6) {
+                    formatted += '-' + value.substring(6, Math.min(8, value.length));
+                }
+                if (value.length > 8) {
+                    formatted += '-' + value.substring(8, Math.min(10, value.length));
+                }
+                
+                input.value = formatted;
+                
+                setTimeout(() => {
+                    input.selectionStart = input.selectionEnd = input.value.length;
+                }, 0);
+            };
+
+            // ========== ГЛАЗИК ==========
+            function initPasswordToggles() {
+                document.querySelectorAll('.password-toggle').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const wrapper = this.closest('.password-wrapper');
+                        if (!wrapper) return;
+                        
+                        const input = wrapper.querySelector('.password-input');
+                        const icon = this.querySelector('i');
+                        
+                        if (input.type === 'password') {
+                            input.type = 'text';
+                            icon.classList.remove('fa-eye');
+                            icon.classList.add('fa-eye-slash');
+                        } else {
+                            input.type = 'password';
+                            icon.classList.remove('fa-eye-slash');
+                            icon.classList.add('fa-eye');
+                        }
+                    });
+                });
+            }
+
+            // ========== ГЕНЕРАЦИЯ КОДА ==========
+            window.generateCode = function() {
+                return Math.floor(100000 + Math.random() * 900000).toString();
+            };
+
+            // ========== ОТПРАВКА SMS ==========
+            window.sendRealSms = function(phone, code) {
+                console.log(`📱 SMS для ${phone}: код ${code}`);
+                window.lastSentCode = code;
+                return code;
+            };
+
+            // ========== ЗАПРОС КОДА ДЛЯ ВХОДА ==========
+            window.requestPhoneCode = function() {
+                const phoneInput = document.getElementById('loginPhoneInput');
+                if (!phoneInput) return;
+                
+                const phone = phoneInput.value.trim();
+                const phoneField = document.getElementById('loginPhoneField');
+                const phoneErrorText = document.getElementById('loginPhoneErrorText');
+                
+                if (!phone || phone === '+7' || phone === '+7 ()' || phone.length < 10) {
+                    phoneField.classList.add('error-field');
+                    phoneErrorText.innerHTML = '<i class="fas fa-exclamation-circle"></i> Неверный номер телефона';
+                    phoneErrorText.classList.remove('hidden');
+                    return;
+                }
+                
+                if (!validatePhone(phone)) {
+                    phoneField.classList.add('error-field');
+                    phoneErrorText.innerHTML = '<i class="fas fa-exclamation-circle"></i> Неверный номер телефона';
+                    phoneErrorText.classList.remove('hidden');
+                    return;
+                }
+                
+                if (!usersDB.phones.includes(phone)) {
+                    phoneField.classList.add('error-field');
+                    phoneErrorText.innerHTML = '<i class="fas fa-exclamation-circle"></i> Пользователь с таким номером не найден';
+                    phoneErrorText.classList.remove('hidden');
+                    return;
+                }
+                
+                phoneField.classList.remove('error-field');
+                phoneErrorText.classList.add('hidden');
+                
+                const code = generateCode();
+                sendRealSms(phone, code);
+                
+                const codeSection = document.getElementById('phoneCodeSection');
+                codeSection.classList.remove('hidden-field');
+                
+                const hint = document.getElementById('phoneCodeHint');
+                hint.innerHTML = `<i class="fas fa-check-circle"></i> Код отправлен на ${phone}`;
+                
+                const sendCodeBtn = document.getElementById('sendCodeBtn');
+                sendCodeBtn.classList.add('hidden-field');
+                
+                const phoneFields = document.getElementById('loginPhoneFields');
+                const existingConfirmBtn = document.getElementById('confirmCodeBtn');
+                
+                if (!existingConfirmBtn) {
+                    const confirmBtn = document.createElement('button');
+                    confirmBtn.type = 'button';
+                    confirmBtn.id = 'confirmCodeBtn';
+                    confirmBtn.className = 'action-btn';
+                    confirmBtn.style.marginTop = '0.5rem';
+                    confirmBtn.innerHTML = '<span>Подтвердить код</span> <i class="fas fa-check"></i>';
+                    confirmBtn.onclick = function() {
+                        const enteredCode = document.getElementById('phoneCode').value.trim();
+                        const codeField = document.getElementById('phoneCodeField');
+                        const codeErrorText = document.getElementById('phoneCodeErrorText');
+                        
+                        if (enteredCode === window.lastSentCode) {
+                            codeField.classList.remove('error-field');
+                            codeErrorText.classList.add('hidden');
+                            // НЕ открываем настройки профиля при входе
+                            showLogin();
+                            alert('✅ Вход выполнен!');
+                        } else {
+                            codeField.classList.add('error-field');
+                            codeErrorText.innerHTML = '<i class="fas fa-exclamation-circle"></i> Неверный код';
+                            codeErrorText.classList.remove('hidden');
+                        }
+                    };
+                    phoneFields.appendChild(confirmBtn);
+                }
+                
+                setTimeout(adjustHeight, 350);
+            };
+
+            // ========== ЗАПРОС КОДА ДЛЯ РЕГИСТРАЦИИ ==========
+            window.requestRegisterCode = function() {
+                const phoneInput = document.getElementById('registerPhone');
+                if (!phoneInput) return;
+                
+                const phone = phoneInput.value.trim();
+                const phoneField = document.getElementById('registerPhoneField');
+                const phoneErrorText = document.getElementById('registerPhoneErrorText');
+                
+                if (!phone || phone === '+7' || phone === '+7 ()' || phone.length < 10) {
+                    phoneField.classList.add('error-field');
+                    phoneErrorText.innerHTML = '<i class="fas fa-exclamation-circle"></i> Неверный номер телефона';
+                    phoneErrorText.classList.remove('hidden');
+                    return;
+                }
+                
+                if (!validatePhone(phone)) {
+                    phoneField.classList.add('error-field');
+                    phoneErrorText.innerHTML = '<i class="fas fa-exclamation-circle"></i> Неверный номер телефона';
+                    phoneErrorText.classList.remove('hidden');
+                    return;
+                }
+                
+                if (usersDB.phones.includes(phone)) {
+                    phoneField.classList.add('error-field');
+                    phoneErrorText.innerHTML = '<i class="fas fa-exclamation-circle"></i> Этот номер уже зарегистрирован';
+                    phoneErrorText.classList.remove('hidden');
+                    return;
+                }
+                
+                phoneField.classList.remove('error-field');
+                phoneErrorText.classList.add('hidden');
+                
+                const code = generateCode();
+                sendRealSms(phone, code);
+                
+                const codeSection = document.getElementById('regPhoneCodeSection');
+                codeSection.classList.remove('hidden-field');
+                
+                const hint = document.getElementById('regPhoneCodeHint');
+                hint.innerHTML = `<i class="fas fa-check-circle"></i> Код отправлен на ${phone}`;
+                
+                const sendRegCodeBtn = document.getElementById('sendRegCodeBtn');
+                sendRegCodeBtn.classList.add('hidden-field');
+                
+                const codeInput = document.getElementById('registerPhoneCode');
+                const newCodeInput = codeInput.cloneNode(true);
+                codeInput.parentNode.replaceChild(newCodeInput, codeInput);
+                
+                newCodeInput.id = 'registerPhoneCode';
+                newCodeInput.placeholder = '••••••';
+                
+                newCodeInput.onchange = function() {
                     const enteredCode = this.value.trim();
+                    const codeField = document.getElementById('registerPhoneCodeField');
+                    const codeErrorText = document.getElementById('registerPhoneCodeErrorText');
+                    
                     if (enteredCode === window.lastSentCode) {
                         usersDB.phones.push(phone);
-                        alert('✅ Аккаунт успешно создан!');
-                        showLogin();
-                        switchLoginMethod('phone');
-                        document.getElementById('loginPhoneInput').value = phone;
+                        codeField.classList.remove('error-field');
+                        codeErrorText.classList.add('hidden');
+                        // Открываем настройки профиля ТОЛЬКО при регистрации
+                        openProfileSetupModal();
                     } else {
-                        alert('❌ Неверный код');
+                        codeField.classList.add('error-field');
+                        codeErrorText.innerHTML = '<i class="fas fa-exclamation-circle"></i> Неверный код';
+                        codeErrorText.classList.remove('hidden');
+                    }
+                };
+                
+                newCodeInput.onkeypress = function(e) {
+                    if (e.key === 'Enter') {
+                        const enteredCode = this.value.trim();
+                        const codeField = document.getElementById('registerPhoneCodeField');
+                        const codeErrorText = document.getElementById('registerPhoneCodeErrorText');
+                        
+                        if (enteredCode === window.lastSentCode) {
+                            usersDB.phones.push(phone);
+                            codeField.classList.remove('error-field');
+                            codeErrorText.classList.add('hidden');
+                            openProfileSetupModal();
+                        } else {
+                            codeField.classList.add('error-field');
+                            codeErrorText.innerHTML = '<i class="fas fa-exclamation-circle"></i> Неверный код';
+                            codeErrorText.classList.remove('hidden');
+                        }
+                    }
+                };
+                
+                setTimeout(adjustHeight, 350);
+            };
+
+            // ========== МОДАЛКА НАСТРОЙКИ ПРОФИЛЯ ==========
+            window.openProfileSetupModal = function() {
+                const modal = document.getElementById('profileSetupModal');
+                modal.classList.add('active');
+                
+                const firstName = document.getElementById('firstName');
+                if (firstName && firstName.value) {
+                    document.getElementById('profileName').value = firstName.value;
+                    document.getElementById('previewName').innerText = firstName.value;
+                }
+                
+                const username = document.getElementById('username');
+                if (username && username.value) {
+                    document.getElementById('profileNickname').value = username.value;
+                    document.getElementById('previewNickname').innerText = '@' + username.value;
+                }
+                
+                // Сброс предпросмотра
+                document.getElementById('previewPanel').classList.remove('active');
+                document.getElementById('profileSetupMain').classList.remove('with-preview');
+                document.getElementById('previewToggleBtn').classList.remove('active');
+                
+                setTimeout(adjustHeight, 50);
+            };
+
+            function closeProfileSetupModal() {
+                const modal = document.getElementById('profileSetupModal');
+                modal.classList.remove('active');
+            }
+
+            // ========== ПРЕДПРОСМОТР ПРОФИЛЯ ==========
+            function initPreview() {
+                const toggleBtn = document.getElementById('previewToggleBtn');
+                const previewPanel = document.getElementById('previewPanel');
+                const mainContent = document.getElementById('profileSetupMain');
+                const closeBtn = document.getElementById('previewCloseBtn');
+                
+                toggleBtn.addEventListener('click', function() {
+                    previewPanel.classList.toggle('active');
+                    mainContent.classList.toggle('with-preview');
+                    this.classList.toggle('active');
+                });
+                
+                closeBtn.addEventListener('click', function() {
+                    previewPanel.classList.remove('active');
+                    mainContent.classList.remove('with-preview');
+                    toggleBtn.classList.remove('active');
+                });
+                
+                // Обновление предпросмотра при вводе
+                document.getElementById('profileName').addEventListener('input', function(e) {
+                    document.getElementById('previewName').innerText = e.target.value || 'Алексей';
+                });
+                
+                document.getElementById('profileNickname').addEventListener('input', function(e) {
+                    document.getElementById('previewNickname').innerText = '@' + (e.target.value || 'alex_cube');
+                });
+                
+                document.getElementById('profileBio').addEventListener('input', function(e) {
+                    document.getElementById('previewBio').innerText = e.target.value;
+                });
+            }
+
+            // ========== ПРОВЕРКА НИКНЕЙМА ==========
+            function validateProfileNickname() {
+                const nickname = document.getElementById('profileNickname').value.trim();
+                const errorDiv = document.getElementById('profileNicknameError');
+                const field = document.getElementById('profileNicknameField');
+                
+                if (!nickname) return true;
+                
+                if (usersDB.usernames.includes(nickname) && nickname !== document.getElementById('username').value) {
+                    field.classList.add('error-field');
+                    errorDiv.classList.remove('hidden');
+                    return false;
+                }
+                
+                field.classList.remove('error-field');
+                errorDiv.classList.add('hidden');
+                return true;
+            }
+
+            // ========== ЗАГРУЗКА И ОБРЕЗКА ИЗОБРАЖЕНИЙ ==========
+            let currentCropCallback = null;
+            
+            function initImageUpload() {
+                // Аватар
+                const avatarBtn = document.getElementById('avatarUploadBtn');
+                avatarBtn.addEventListener('click', function() {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    input.accept = 'image/*';
+                    input.onchange = function(e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(event) {
+                                openCropModal(event.target.result, function(croppedImage) {
+                                    avatarBtn.innerHTML = `<img src="${croppedImage}" alt="Avatar">`;
+                                    avatarBtn.classList.add('has-image');
+                                    document.getElementById('previewAvatar').innerHTML = `<img src="${croppedImage}" alt="Avatar">`;
+                                });
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    };
+                    input.click();
+                });
+                
+                // Обложка
+                const coverBtn = document.getElementById('coverUploadBtn');
+                coverBtn.addEventListener('click', function() {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    input.accept = 'image/*';
+                    input.onchange = function(e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(event) {
+                                openCropModal(event.target.result, function(croppedImage) {
+                                    coverBtn.style.backgroundImage = `url('${croppedImage}')`;
+                                    coverBtn.style.backgroundSize = 'cover';
+                                    coverBtn.style.backgroundPosition = 'center';
+                                    coverBtn.classList.add('has-image');
+                                    coverBtn.innerHTML = '';
+                                    document.getElementById('previewCover').style.backgroundImage = `url('${croppedImage}')`;
+                                });
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    };
+                    input.click();
+                });
+            }
+
+            // ========== МОДАЛКА ОБРЕЗКИ ==========
+            function openCropModal(imageSrc, callback) {
+                const modal = document.getElementById('cropModal');
+                const cropImage = document.getElementById('cropImage');
+                cropImage.src = imageSrc;
+                modal.classList.add('active');
+                
+                currentCropCallback = function() {
+                    callback(imageSrc);
+                    modal.classList.remove('active');
+                };
+                
+                document.getElementById('cropApplyBtn').onclick = function() {
+                    if (currentCropCallback) currentCropCallback();
+                };
+                
+                document.getElementById('cropCancelBtn').onclick = function() {
+                    modal.classList.remove('active');
+                };
+            }
+
+            // ========== КАЛЕНДАРЬ ==========
+            let currentDate = new Date();
+            let selectedDate = null;
+
+            function initCalendar() {
+                const birthdayField = document.getElementById('birthdayField');
+                const calendarModal = document.getElementById('calendarModal');
+                
+                birthdayField.addEventListener('click', function() {
+                    renderCalendar();
+                    calendarModal.classList.add('active');
+                });
+                
+                document.getElementById('closeCalendarBtn').addEventListener('click', function() {
+                    calendarModal.classList.remove('active');
+                });
+                
+                document.getElementById('prevMonthBtn').addEventListener('click', function() {
+                    currentDate.setMonth(currentDate.getMonth() - 1);
+                    renderCalendar();
+                });
+                
+                document.getElementById('nextMonthBtn').addEventListener('click', function() {
+                    currentDate.setMonth(currentDate.getMonth() + 1);
+                    renderCalendar();
+                });
+                
+                // Годы
+                const yearsContainer = document.getElementById('calendarYears');
+                const currentYear = new Date().getFullYear();
+                for (let year = currentYear - 80; year <= currentYear; year++) {
+                    const yearEl = document.createElement('div');
+                    yearEl.className = 'calendar-year' + (year === currentDate.getFullYear() ? ' selected' : '');
+                    yearEl.textContent = year;
+                    yearEl.onclick = function() {
+                        document.querySelectorAll('.calendar-year').forEach(el => el.classList.remove('selected'));
+                        this.classList.add('selected');
+                        currentDate.setFullYear(parseInt(this.textContent));
+                        renderCalendar();
+                    };
+                    yearsContainer.appendChild(yearEl);
+                }
+            }
+
+            function renderCalendar() {
+                const year = currentDate.getFullYear();
+                const month = currentDate.getMonth();
+                
+                const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+                document.getElementById('calendarYearMonth').textContent = `${monthNames[month]} ${year}`;
+                
+                const firstDay = new Date(year, month, 1);
+                const lastDay = new Date(year, month + 1, 0);
+                
+                let firstDayIndex = firstDay.getDay();
+                if (firstDayIndex === 0) firstDayIndex = 7;
+                firstDayIndex -= 1;
+                
+                const daysContainer = document.getElementById('calendarDays');
+                daysContainer.innerHTML = '';
+                
+                // Пустые дни
+                for (let i = 0; i < firstDayIndex; i++) {
+                    const emptyDay = document.createElement('div');
+                    emptyDay.className = 'calendar-day empty';
+                    daysContainer.appendChild(emptyDay);
+                }
+                
+                // Дни месяца
+                for (let i = 1; i <= lastDay.getDate(); i++) {
+                    const dayEl = document.createElement('div');
+                    dayEl.className = 'calendar-day';
+                    dayEl.textContent = i;
+                    
+                    if (selectedDate && 
+                        selectedDate.getDate() === i && 
+                        selectedDate.getMonth() === month && 
+                        selectedDate.getFullYear() === year) {
+                        dayEl.classList.add('selected');
+                    }
+                    
+                    dayEl.onclick = function() {
+                        document.querySelectorAll('.calendar-day').forEach(el => el.classList.remove('selected'));
+                        this.classList.add('selected');
+                        selectedDate = new Date(year, month, i);
+                        
+                        const formattedDate = `${i} ${monthNames[month]} ${year}`;
+                        document.getElementById('birthdayDisplay').value = formattedDate;
+                        document.getElementById('previewBirthdayText').innerText = formattedDate;
+                        document.getElementById('previewBirthday').style.display = 'flex';
+                        
+                        document.getElementById('calendarModal').classList.remove('active');
+                    };
+                    
+                    daysContainer.appendChild(dayEl);
+                }
+            }
+
+            // ========== ТЕМЫ ==========
+            function initThemes() {
+                const themeOptions = document.querySelectorAll('.theme-option');
+                const savedTheme = localStorage.getItem('cubex_theme') || 'light';
+                
+                // Применяем сохраненную тему
+                body.className = `theme-${savedTheme}`;
+                themeOptions.forEach(opt => {
+                    if (opt.dataset.theme === savedTheme) {
+                        opt.classList.add('active');
+                    }
+                });
+                
+                themeOptions.forEach(option => {
+                    option.addEventListener('click', function() {
+                        const theme = this.dataset.theme;
+                        
+                        themeOptions.forEach(opt => opt.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        body.className = `theme-${theme}`;
+                        localStorage.setItem('cubex_theme', theme);
+                    });
+                });
+            }
+
+            // ========== МОДАЛКА КАСТОМИЗАЦИИ ==========
+            window.openCustomizeModal = function() {
+                closeProfileSetupModal();
+                const modal = document.getElementById('customizeModal');
+                modal.classList.add('active');
+            };
+
+            function closeCustomizeModal() {
+                const modal = document.getElementById('customizeModal');
+                modal.classList.remove('active');
+            }
+
+            function initCustomize() {
+                // Эмодзи
+                document.querySelectorAll('.emoji-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        document.querySelectorAll('.emoji-option').forEach(el => el.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+                
+                // Ползунки
+                const fontSizeSlider = document.getElementById('fontSizeSlider');
+                const fontSizeValue = document.getElementById('fontSizeValue');
+                fontSizeSlider.addEventListener('input', function() {
+                    fontSizeValue.innerText = this.value + 'px';
+                    document.body.style.fontSize = this.value + 'px';
+                });
+                
+                const radiusSlider = document.getElementById('radiusSlider');
+                const radiusValue = document.getElementById('radiusValue');
+                radiusSlider.addEventListener('input', function() {
+                    radiusValue.innerText = this.value;
+                    document.querySelectorAll('.auth-container, .modal-content, .action-btn, .input-field, .register-tabs').forEach(el => {
+                        el.style.borderRadius = (this.value * 2) + 'px';
+                    });
+                });
+                
+                // Статус
+                document.querySelectorAll('.status-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        document.querySelectorAll('.status-option').forEach(el => el.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+                
+                // Обои
+                document.getElementById('wallpaperUploadBtn').addEventListener('click', function() {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    input.accept = 'image/*';
+                    input.onchange = function(e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(event) {
+                                alert('✅ Обои загружены!');
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    };
+                    input.click();
+                });
+            }
+
+            // ========== ЗАГРУЗОЧНЫЙ ЭКРАН ==========
+            function showLoadingScreen(callback) {
+                const overlay = document.getElementById('loadingOverlay');
+                const loadingText = document.getElementById('loadingText');
+                const loadingBar = document.getElementById('loadingBar');
+                const loadingStatus = document.getElementById('loadingStatus');
+                const loadingIcons = document.getElementById('loadingIcons');
+                
+                const steps = [
+                    { text: 'Настраиваем мессенджер под вас', icons: ['fa-cube', 'fa-cog', 'fa-sliders-h'] },
+                    { text: 'Задаём стиль приложению', icons: ['fa-paint-brush', 'fa-palette', 'fa-brush'] },
+                    { text: 'Последние штрихи', icons: ['fa-magic', 'fa-wand-magic-sparkles', 'fa-star'] },
+                    { text: 'Еще чуть-чуть...', icons: ['fa-spinner', 'fa-sync-alt', 'fa-hourglass-half'] },
+                    { text: 'Готово!', icons: ['fa-check-circle', 'fa-check', 'fa-circle-check'] }
+                ];
+                
+                overlay.classList.add('active');
+                let step = 0;
+                
+                function updateStep() {
+                    if (step < steps.length) {
+                        loadingText.textContent = steps[step].text;
+                        
+                        // Обновляем иконки
+                        loadingIcons.innerHTML = steps[step].icons.map(icon => 
+                            `<i class="fas ${icon} loading-icon"></i>`
+                        ).join('');
+                        
+                        const progress = ((step + 1) / steps.length) * 100;
+                        loadingBar.style.width = progress + '%';
+                        loadingStatus.textContent = Math.round(progress) + '%';
+                        
+                        step++;
+                        setTimeout(updateStep, 1500);
+                    } else {
+                        setTimeout(() => {
+                            overlay.classList.remove('active');
+                            if (callback) callback();
+                        }, 1000);
                     }
                 }
-            };
-            
-            // Подгоняем высоту
-            setTimeout(() => {
-                const formContainer = document.getElementById('formContainer');
-                const registerForm = document.getElementById('registerForm');
-                formContainer.style.minHeight = registerForm.offsetHeight + 'px';
-            }, 350);
-        };
+                
+                updateStep();
+            }
 
-        // ========== НАСТОЯЩИЙ ВХОД ЧЕРЕЗ GOOGLE ==========
-        window.handleGoogleLogin = function() {
-            // Создаем реальный OAuth URL для Google
-            const googleClientId = '1234567890-abcdefghijklmnopqrstuvwxyz.apps.googleusercontent.com'; // Демо ID
-            const redirectUri = encodeURIComponent(window.location.origin + window.location.pathname);
-            const scope = encodeURIComponent('email profile');
-            const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${googleClientId}&redirect_uri=${redirectUri}&response_type=token&scope=${scope}&include_granted_scopes=true&state=cubex_auth`;
-            
-            // Открываем окно авторизации
-            const authWindow = window.open(googleAuthUrl, 'Google Login', 'width=500,height=600');
-            
-            // Имитация получения токена (в реальном проекте здесь будет обработчик redirect)
-            setTimeout(() => {
-                if (authWindow && !authWindow.closed) {
-                    authWindow.close();
+            // ========== МОДАЛКИ ПОЛИТИКИ И УСЛОВИЙ ==========
+            function initModals() {
+                // Восстановление пароля
+                document.getElementById('forgotPasswordLink').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('forgotPasswordModal').classList.add('active');
+                });
+                
+                document.getElementById('closeForgotModalBtn').addEventListener('click', function() {
+                    document.getElementById('forgotPasswordModal').classList.remove('active');
+                });
+                
+                document.getElementById('resetEmailOption').addEventListener('click', function() {
+                    const code = generateCode();
+                    sendRealSms('email@example.com', code);
+                    alert('📧 Код восстановления отправлен на почту');
+                    document.getElementById('forgotPasswordModal').classList.remove('active');
+                });
+                
+                document.getElementById('resetPhoneOption').addEventListener('click', function() {
+                    const code = generateCode();
+                    sendRealSms('+7 (***) ***-**-**', code);
+                    alert('📱 Код восстановления отправлен по SMS');
+                    document.getElementById('forgotPasswordModal').classList.remove('active');
+                });
+                
+                // Политика конфиденциальности
+                function openPrivacyModal(e) {
+                    if (e) e.preventDefault();
+                    document.getElementById('privacyModal').classList.add('active');
                 }
                 
-                // Демо-успешная авторизация
-                const mockUser = {
-                    name: 'Алексей Петров',
-                    email: 'alex.petrov@gmail.com'
-                };
-                
-                if (!usersDB.emails.includes(mockUser.email)) {
-                    usersDB.emails.push(mockUser.email);
-                    usersDB.usernames.push(mockUser.name.toLowerCase().replace(' ', '_'));
+                function closePrivacyModal() {
+                    document.getElementById('privacyModal').classList.remove('active');
                 }
                 
-                alert(`✅ Вход через Google выполнен!\n\nДобро пожаловать, ${mockUser.name}!`);
-                
-                showLogin();
-                switchLoginMethod('email');
-                document.getElementById('loginEmail').value = mockUser.email;
-                document.getElementById('loginPassword').value = '********';
-            }, 2000);
-        };
-
-        // ========== НАСТОЯЩИЙ ВХОД ЧЕРЕЗ APPLE ==========
-        window.handleAppleLogin = function() {
-            // Создаем реальный OAuth URL для Apple
-            const appleClientId = 'com.cubex.messenger'; // Демо ID
-            const redirectUri = encodeURIComponent(window.location.origin + window.location.pathname);
-            const appleAuthUrl = `https://appleid.apple.com/auth/authorize?client_id=${appleClientId}&redirect_uri=${redirectUri}&response_type=code&response_mode=query&scope=name%20email&state=cubex_apple`;
-            
-            // Открываем окно авторизации
-            const authWindow = window.open(appleAuthUrl, 'Apple Login', 'width=500,height=600');
-            
-            // Имитация получения токена
-            setTimeout(() => {
-                if (authWindow && !authWindow.closed) {
-                    authWindow.close();
+                function openTermsModal(e) {
+                    if (e) e.preventDefault();
+                    document.getElementById('termsModal').classList.add('active');
                 }
                 
-                // Демо-успешная авторизация
-                const mockUser = {
-                    name: 'Иван Сидоров',
-                    email: 'ivan.sidorov@icloud.com'
-                };
-                
-                if (!usersDB.emails.includes(mockUser.email)) {
-                    usersDB.emails.push(mockUser.email);
-                    usersDB.usernames.push(mockUser.name.toLowerCase().replace(' ', '_'));
+                function closeTermsModal() {
+                    document.getElementById('termsModal').classList.remove('active');
                 }
                 
-                alert(`✅ Вход через Apple ID выполнен!\n\nДобро пожаловать, ${mockUser.name}!`);
+                const privacyLinks = document.querySelectorAll('#privacyLink, #footerPrivacyLink, .terms-link[href="#"]:not(#termsLink)');
+                privacyLinks.forEach(link => {
+                    link.addEventListener('click', openPrivacyModal);
+                });
                 
-                showLogin();
-                switchLoginMethod('email');
-                document.getElementById('loginEmail').value = mockUser.email;
-                document.getElementById('loginPassword').value = '********';
-            }, 2000);
-        };
-
-        // ========== ВАЛИДАЦИЯ ==========
-        window.validateUsername = function() {
-            const username = document.getElementById('username').value.trim();
-            const errorDiv = document.getElementById('usernameError');
-            
-            if (!username) return true;
-            
-            const regex = /^[a-zA-Z0-9_]{3,20}$/;
-            
-            if (!regex.test(username)) {
-                errorDiv.style.display = 'block';
-                errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Только латиница, цифры, _, 3-20 символов';
-                return false;
-            }
-            
-            if (usersDB.usernames.includes(username)) {
-                errorDiv.style.display = 'block';
-                errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Имя пользователя уже занято';
-                return false;
-            }
-            
-            errorDiv.style.display = 'none';
-            return true;
-        };
-
-        window.validateEmail = function() {
-            const email = document.getElementById('registerEmail').value.trim();
-            const errorDiv = document.getElementById('emailError');
-            
-            if (!email) return true;
-            
-            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            
-            if (!regex.test(email)) {
-                errorDiv.style.display = 'block';
-                errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Некорректный email';
-                return false;
-            }
-            
-            if (usersDB.emails.includes(email)) {
-                errorDiv.style.display = 'block';
-                errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Этот email уже зарегистрирован';
-                return false;
-            }
-            
-            errorDiv.style.display = 'none';
-            return true;
-        };
-
-        // ========== МОДАЛКИ ==========
-        window.openForgotPasswordModal = function(e) {
-            e.preventDefault();
-            document.getElementById('forgotPasswordModal').classList.add('active');
-        };
-
-        window.closeForgotPasswordModal = function() {
-            document.getElementById('forgotPasswordModal').classList.remove('active');
-        };
-
-        window.openPrivacyModal = function(e) {
-            e.preventDefault();
-            document.getElementById('privacyModal').classList.add('active');
-        };
-
-        window.closePrivacyModal = function() {
-            document.getElementById('privacyModal').classList.remove('active');
-        };
-
-        window.openTermsModal = function(e) {
-            e.preventDefault();
-            document.getElementById('termsModal').classList.add('active');
-        };
-
-        window.closeTermsModal = function() {
-            document.getElementById('termsModal').classList.remove('active');
-        };
-
-        window.sendResetCode = function(method) {
-            const code = generateCode();
-            if (method === 'email') {
-                sendRealSms('email@example.com', code);
-                alert('📧 Код восстановления отправлен на почту');
-            } else {
-                sendRealSms('+7 (***) ***-**-**', code);
-                alert('📱 Код восстановления отправлен по SMS');
-            }
-            closeForgotPasswordModal();
-        };
-
-        // ========== ЗАКРЫТИЕ МОДАЛОК ПО OVERLAY ==========
-        document.addEventListener('click', function(e) {
-            const privacyModal = document.getElementById('privacyModal');
-            const termsModal = document.getElementById('termsModal');
-            const forgotModal = document.getElementById('forgotPasswordModal');
-            
-            if (e.target === privacyModal) closePrivacyModal();
-            if (e.target === termsModal) closeTermsModal();
-            if (e.target === forgotModal) closeForgotPasswordModal();
-        });
-
-        // ========== ОБРАБОТЧИКИ ФОРМ ==========
-        document.getElementById('loginFormElement').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const isEmailSelected = document.getElementById('loginEmailTab').classList.contains('active');
-            
-            if (isEmailSelected) {
-                const email = document.getElementById('loginEmail').value.trim();
-                const password = document.getElementById('loginPassword').value;
-                const errorDiv = document.getElementById('loginError');
-                const errorText = document.getElementById('loginErrorText');
+                const termsLinks = document.querySelectorAll('#termsLink, #footerTermsLink, .terms-link[href="#"]:not(#privacyLink)');
+                termsLinks.forEach(link => {
+                    link.addEventListener('click', openTermsModal);
+                });
                 
-                errorDiv.classList.add('hidden');
+                document.getElementById('closePrivacyModalBtn').addEventListener('click', closePrivacyModal);
+                document.getElementById('closeTermsModalBtn').addEventListener('click', closeTermsModal);
                 
-                if (!email || !password) {
-                    errorText.innerText = 'Заполните все поля';
-                    errorDiv.classList.remove('hidden');
-                    return;
-                }
-                
-                if (!usersDB.emails.includes(email)) {
-                    errorText.innerText = 'Пользователь с таким email не найден';
-                    errorDiv.classList.remove('hidden');
-                    return;
-                }
-                
-                alert('✅ Вход выполнен!');
+                document.addEventListener('click', function(e) {
+                    const privacyModal = document.getElementById('privacyModal');
+                    const termsModal = document.getElementById('termsModal');
+                    const forgotModal = document.getElementById('forgotPasswordModal');
+                    const profileModal = document.getElementById('profileSetupModal');
+                    const customizeModal = document.getElementById('customizeModal');
+                    const cropModal = document.getElementById('cropModal');
+                    const calendarModal = document.getElementById('calendarModal');
+                    
+                    if (e.target === privacyModal) closePrivacyModal();
+                    if (e.target === termsModal) closeTermsModal();
+                    if (e.target === forgotModal) document.getElementById('forgotPasswordModal').classList.remove('active');
+                    if (e.target === profileModal) closeProfileSetupModal();
+                    if (e.target === customizeModal) closeCustomizeModal();
+                    if (e.target === cropModal) document.getElementById('cropModal').classList.remove('active');
+                    if (e.target === calendarModal) document.getElementById('calendarModal').classList.remove('active');
+                });
             }
-        });
 
-        document.getElementById('registerFormElement').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const isEmail = document.getElementById('regEmailTab').classList.contains('active');
-            
-            if (isEmail) {
-                const firstName = document.getElementById('firstName').value.trim();
+            // ========== ОБРАБОТЧИКИ ФОРМ ==========
+            function initFormHandlers() {
+                // Логин
+                document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const isEmailSelected = document.getElementById('loginEmailTab').classList.contains('active');
+                    
+                    if (isEmailSelected) {
+                        const email = document.getElementById('loginEmail').value.trim();
+                        const password = document.getElementById('loginPassword').value;
+                        const errorDiv = document.getElementById('loginError');
+                        const errorText = document.getElementById('loginErrorText');
+                        const emailField = document.getElementById('loginEmailField');
+                        
+                        errorDiv.classList.add('hidden');
+                        emailField.classList.remove('error-field');
+                        
+                        if (!email || !password) {
+                            errorText.innerText = 'Заполните все поля';
+                            errorDiv.classList.remove('hidden');
+                            emailField.classList.add('error-field');
+                            return;
+                        }
+                        
+                        if (!usersDB.emails.includes(email)) {
+                            errorText.innerText = '❌ Пользователь с таким email не найден';
+                            errorDiv.classList.remove('hidden');
+                            emailField.classList.add('error-field');
+                            return;
+                        }
+                        
+                        emailField.classList.remove('error-field');
+                        alert('✅ Вход выполнен!');
+                    }
+                });
+                
+                // Регистрация
+                document.getElementById('registerFormElement').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const isEmail = document.getElementById('regEmailTab').classList.contains('active');
+                    
+                    if (isEmail) {
+                        const firstName = document.getElementById('firstName').value.trim();
+                        const username = document.getElementById('username').value.trim();
+                        const email = document.getElementById('registerEmail').value.trim();
+                        const password = document.getElementById('registerPassword').value;
+                        const confirm = document.getElementById('confirmPassword').value;
+                        const terms = document.getElementById('termsCheckbox').checked;
+                        const usernameField = document.getElementById('usernameField');
+                        const usernameError = document.getElementById('usernameError');
+                        
+                        if (!terms) {
+                            alert('Примите условия использования');
+                            return;
+                        }
+                        
+                        if (!firstName || !username || !email || !password) {
+                            alert('Заполните обязательные поля');
+                            return;
+                        }
+                        
+                        if (!validateUsername()) {
+                            usernameField.classList.add('error-field');
+                            return;
+                        }
+                        
+                        if (usersDB.usernames.includes(username)) {
+                            usernameField.classList.add('error-field');
+                            usernameError.style.display = 'block';
+                            usernameError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Имя пользователя уже занято';
+                            return;
+                        }
+                        
+                        if (!validateEmail()) {
+                            return;
+                        }
+                        
+                        if (password.length < 8) {
+                            alert('Пароль должен содержать минимум 8 символов');
+                            return;
+                        }
+                        
+                        if (password !== confirm) {
+                            alert('Пароли не совпадают');
+                            return;
+                        }
+                        
+                        // НЕ добавляем в БД сразу, только после настройки профиля и тем
+                        window.pendingRegistration = {
+                            firstName,
+                            username,
+                            email,
+                            password
+                        };
+                        
+                        openProfileSetupModal();
+                    }
+                });
+            }
+
+            // ========== ВАЛИДАЦИЯ ==========
+            window.validateUsername = function() {
                 const username = document.getElementById('username').value.trim();
-                const email = document.getElementById('registerEmail').value.trim();
-                const password = document.getElementById('registerPassword').value;
-                const confirm = document.getElementById('confirmPassword').value;
-                const terms = document.getElementById('termsCheckbox').checked;
+                const errorDiv = document.getElementById('usernameError');
+                const usernameField = document.getElementById('usernameField');
                 
-                if (!terms) {
-                    alert('Примите условия использования');
-                    return;
+                if (!username) return true;
+                
+                const regex = /^[a-zA-Z0-9_]{3,20}$/;
+                
+                if (!regex.test(username)) {
+                    errorDiv.style.display = 'block';
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Только латиница, цифры, _, 3-20 символов';
+                    usernameField.classList.add('error-field');
+                    return false;
                 }
                 
-                if (!firstName || !username || !email || !password) {
-                    alert('Заполните обязательные поля');
-                    return;
+                if (usersDB.usernames.includes(username)) {
+                    errorDiv.style.display = 'block';
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Имя пользователя уже занято';
+                    usernameField.classList.add('error-field');
+                    return false;
                 }
                 
-                if (!validateUsername() || !validateEmail()) {
-                    return;
-                }
-                
-                if (password.length < 8) {
-                    alert('Пароль должен содержать минимум 8 символов');
-                    return;
-                }
-                
-                if (password !== confirm) {
-                    alert('Пароли не совпадают');
-                    return;
-                }
-                
-                usersDB.emails.push(email);
-                usersDB.usernames.push(username);
-                
-                alert('✅ Аккаунт создан!');
-                showLogin();
-            }
-        });
+                errorDiv.style.display = 'none';
+                usernameField.classList.remove('error-field');
+                return true;
+            };
 
-        // ========== ИНИЦИАЛИЗАЦИЯ ==========
-        window.onload = function() {
-            // Инициализация полей телефона
-            const phoneInputs = document.querySelectorAll('input[type="tel"]');
-            phoneInputs.forEach(input => {
-                if (!input.value || input.value === '') {
-                    input.value = '+7';
+            window.validateEmail = function() {
+                const email = document.getElementById('registerEmail').value.trim();
+                const errorDiv = document.getElementById('emailError');
+                
+                if (!email) return true;
+                
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!regex.test(email)) {
+                    errorDiv.style.display = 'block';
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Некорректный email';
+                    return false;
                 }
-            });
-            
-            // Устанавливаем начальную высоту контейнера
-            setTimeout(() => {
-                const formContainer = document.getElementById('formContainer');
-                const loginForm = document.getElementById('loginForm');
-                formContainer.style.minHeight = loginForm.offsetHeight + 'px';
-            }, 100);
-            
-            showLogin();
-            
-            // Назначаем обработчики для кнопок Google/Apple
-            document.getElementById('googleLoginBtn').addEventListener('click', window.handleGoogleLogin);
-            document.getElementById('appleLoginBtn').addEventListener('click', window.handleAppleLogin);
-            document.getElementById('googleRegisterBtn').addEventListener('click', window.handleGoogleLogin);
-            document.getElementById('appleRegisterBtn').addEventListener('click', window.handleAppleLogin);
-            
-            // Анимация для ссылок
-            document.querySelectorAll('.animated-link').forEach(link => {
-                link.classList.add('animated-link');
-            });
-            
-            // Добавляем обработчик для чекбокса в телефоне
-            const termsCheckboxPhone = document.getElementById('termsCheckboxPhone');
-            if (termsCheckboxPhone) {
-                termsCheckboxPhone.checked = true;
+                
+                if (usersDB.emails.includes(email)) {
+                    errorDiv.style.display = 'block';
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Этот email уже зарегистрирован';
+                    return false;
+                }
+                
+                errorDiv.style.display = 'none';
+                return true;
+            };
+
+            // ========== GOOGLE / APPLE ==========
+            function initOAuth() {
+                window.handleGoogleLogin = function() {
+                    setTimeout(() => {
+                        const mockUser = {
+                            name: 'Алексей Петров',
+                            email: 'alex.petrov@gmail.com'
+                        };
+                        
+                        if (!usersDB.emails.includes(mockUser.email)) {
+                            window.pendingRegistration = {
+                                firstName: mockUser.name.split(' ')[0],
+                                username: mockUser.name.toLowerCase().replace(' ', '_'),
+                                email: mockUser.email,
+                                password: 'google_oauth'
+                            };
+                        }
+                        
+                        alert('✅ Вход через Google выполнен!');
+                        showLogin();
+                    }, 500);
+                };
+                
+                window.handleAppleLogin = function() {
+                    setTimeout(() => {
+                        const mockUser = {
+                            name: 'Иван Сидоров',
+                            email: 'ivan.sidorov@icloud.com'
+                        };
+                        
+                        if (!usersDB.emails.includes(mockUser.email)) {
+                            window.pendingRegistration = {
+                                firstName: mockUser.name.split(' ')[0],
+                                username: mockUser.name.toLowerCase().replace(' ', '_'),
+                                email: mockUser.email,
+                                password: 'apple_oauth'
+                            };
+                        }
+                        
+                        alert('✅ Вход через Apple ID выполнен!');
+                        showLogin();
+                    }, 500);
+                };
+                
+                document.getElementById('googleLoginBtn').addEventListener('click', window.handleGoogleLogin);
+                document.getElementById('appleLoginBtn').addEventListener('click', window.handleAppleLogin);
+                document.getElementById('googleRegisterBtn').addEventListener('click', window.handleGoogleLogin);
+                document.getElementById('appleRegisterBtn').addEventListener('click', window.handleAppleLogin);
             }
-        };
+
+            // ========== ЗАВЕРШЕНИЕ НАСТРОЙКИ ==========
+            function completeSetup() {
+                if (window.pendingRegistration) {
+                    usersDB.emails.push(window.pendingRegistration.email);
+                    usersDB.usernames.push(window.pendingRegistration.username);
+                    delete window.pendingRegistration;
+                }
+                
+                showLoadingScreen(function() {
+                    showLogin();
+                });
+            }
+
+            // ========== ИНИЦИАЛИЗАЦИЯ ==========
+            function init() {
+                // Переключение форм
+                document.getElementById('switchToRegisterBtn').addEventListener('click', showRegister);
+                document.getElementById('switchToLoginBtn').addEventListener('click', showLogin);
+                
+                // Табы входа
+                document.getElementById('loginEmailTab').addEventListener('click', () => switchLoginMethod('email'));
+                document.getElementById('loginPhoneTab').addEventListener('click', () => switchLoginMethod('phone'));
+                
+                // Табы регистрации
+                document.getElementById('regEmailTab').addEventListener('click', () => switchRegisterMethod('email'));
+                document.getElementById('regPhoneTab').addEventListener('click', () => switchRegisterMethod('phone'));
+                
+                // Кнопки отправки кода
+                document.getElementById('sendCodeBtn').addEventListener('click', window.requestPhoneCode);
+                document.getElementById('sendRegCodeBtn').addEventListener('click', window.requestRegisterCode);
+                
+                // Форматирование телефонов
+                const phoneInputs = document.querySelectorAll('input[type="tel"]');
+                phoneInputs.forEach(input => {
+                    if (!input.value || input.value === '') {
+                        input.value = '+7';
+                    }
+                    input.addEventListener('input', function() {
+                        window.formatPhoneNumber(this);
+                    });
+                });
+                
+                // Валидация
+                const usernameInput = document.getElementById('username');
+                if (usernameInput) {
+                    usernameInput.addEventListener('blur', validateUsername);
+                }
+                
+                const emailInput = document.getElementById('registerEmail');
+                if (emailInput) {
+                    emailInput.addEventListener('blur', validateEmail);
+                }
+                
+                // Кнопки назад
+                document.getElementById('profileBackBtn').addEventListener('click', function() {
+                    closeProfileSetupModal();
+                    showRegister();
+                });
+                
+                document.getElementById('customizeBackBtn').addEventListener('click', function() {
+                    closeCustomizeModal();
+                    openProfileSetupModal();
+                });
+                
+                // Инициализация компонентов
+                initPasswordToggles();
+                initModals();
+                initFormHandlers();
+                initOAuth();
+                initPreview();
+                initImageUpload();
+                initCustomize();
+                initThemes();
+                initCalendar();
+                
+                // Проверка никнейма в профиле
+                document.getElementById('profileNickname').addEventListener('blur', validateProfileNickname);
+                
+                // Кнопка продолжения в профиле
+                document.getElementById('saveProfileBtn').addEventListener('click', function() {
+                    if (validateProfileNickname()) {
+                        closeProfileSetupModal();
+                        openCustomizeModal();
+                    }
+                });
+                
+                document.getElementById('skipProfileBtn').addEventListener('click', function() {
+                    closeProfileSetupModal();
+                    openCustomizeModal();
+                });
+                
+                // Кнопки в кастомизации
+                document.getElementById('skipCustomizeBtn').addEventListener('click', function() {
+                    closeCustomizeModal();
+                    completeSetup();
+                });
+                
+                document.getElementById('saveCustomizeBtn').addEventListener('click', function() {
+                    closeCustomizeModal();
+                    completeSetup();
+                });
+                
+                // Начальное состояние
+                switchLoginMethod('email');
+                switchRegisterMethod('email');
+                
+                setTimeout(() => {
+                    adjustHeight();
+                }, 50);
+                
+                window.addEventListener('resize', function() {
+                    setTimeout(adjustHeight, 50);
+                });
+            }
+
+            init();
+        })();
     </script>
 </body>
 </html>
