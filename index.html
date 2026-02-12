@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* ========== ТВОЙ ПОЛНЫЙ СТИЛЬ ========== */
+        /* ========== ПОЛНЫЙ СТИЛЬ ПРИЛОЖЕНИЯ ========== */
         * {
             margin: 0;
             padding: 0;
@@ -48,38 +48,69 @@
             overflow: hidden;
         }
 
-        /* ========== ТЕМЫ ОФОРМЛЕНИЯ ========== */
+        /* ========== ИСПРАВЛЕННЫЕ ТЕМЫ - ВЛИЯЮТ НА ВСЁ ========== */
         body.theme-light {
             background: #f5f7fa;
+            color: #1e1e1e;
         }
-        body.theme-light .auth-container {
+        body.theme-light .auth-container,
+        body.theme-light .modal-content,
+        body.theme-light .calendar-container,
+        body.theme-light .profile-preview-panel,
+        body.theme-light .crop-container,
+        body.theme-light .loading-overlay,
+        body.theme-light .main-menu,
+        body.theme-light .footer-links {
             background: #ffffff;
             border-color: #eaeef2;
+            color: #1e1e1e;
         }
 
         body.theme-dark {
             background: #0a0a0c;
-        }
-        body.theme-dark .auth-container {
-            background: #1c1c1e;
-            border-color: #3a3a3c;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            color: #ffffff;
         }
         body.theme-dark .auth-container,
+        body.theme-dark .modal-content,
+        body.theme-dark .calendar-container,
+        body.theme-dark .profile-preview-panel,
+        body.theme-dark .crop-container,
+        body.theme-dark .loading-overlay,
+        body.theme-dark .main-menu,
+        body.theme-dark .footer-links,
+        body.theme-dark .policy-links a,
+        body.theme-dark .copyright {
+            background: #1c1c1e;
+            border-color: #3a3a3c;
+            color: #ffffff !important;
+        }
         body.theme-dark .form-title,
         body.theme-dark .app-name,
+        body.theme-dark .app-sub,
         body.theme-dark .input-label,
         body.theme-dark .input-field input,
-        body.theme-dark .modal-content,
-        body.theme-dark .preview-card {
-            color: #ffffff;
+        body.theme-dark .input-field i,
+        body.theme-dark .register-tab,
+        body.theme-dark .preview-name,
+        body.theme-dark .preview-nickname,
+        body.theme-dark .preview-bio,
+        body.theme-dark .preview-stat-value,
+        body.theme-dark .preview-stat-label,
+        body.theme-dark .settings-group-title,
+        body.theme-dark .theme-name,
+        body.theme-dark .loading-text,
+        body.theme-dark .loading-status,
+        body.theme-dark .menu-item span,
+        body.theme-dark .main-menu-name,
+        body.theme-dark .main-menu-handle {
+            color: #ffffff !important;
         }
         body.theme-dark .input-field {
             background: #2c2c2e;
             border-color: #3a3a3c;
         }
-        body.theme-dark .input-field input {
-            color: #ffffff;
+        body.theme-dark .input-field input::placeholder {
+            color: #7c7c82;
         }
         body.theme-dark .register-tabs {
             background: #2c2c2e;
@@ -88,61 +119,141 @@
             background: #3a3a3c;
             color: white;
         }
+        body.theme-dark .calendar-day {
+            background: #2c2c2e;
+            color: #ffffff;
+        }
+        body.theme-dark .calendar-day.selected {
+            background: #6b46c1 !important;
+            color: white !important;
+        }
+        body.theme-dark .emoji-option.active {
+            border: 4px solid #6b46c1 !important;
+            background: #2c2c2e;
+        }
+        body.theme-dark .theme-option.active {
+            border-color: #6b46c1;
+            background: #2c2c2e;
+        }
 
+        body.theme-cubex {
+            background: #0a0a0c;
+            color: #ffffff;
+        }
+        body.theme-cubex .auth-container,
+        body.theme-cubex .modal-content,
+        body.theme-cubex .calendar-container,
+        body.theme-cubex .profile-preview-panel,
+        body.theme-cubex .crop-container,
+        body.theme-cubex .loading-overlay,
+        body.theme-cubex .main-menu,
+        body.theme-cubex .footer-links,
+        body.theme-cubex .policy-links a,
+        body.theme-cubex .copyright {
+            background: linear-gradient(145deg, #1e1e1e, #2d1b4a);
+            border-color: #6b46c1;
+            color: #ffffff !important;
+        }
+        body.theme-cubex .form-title,
+        body.theme-cubex .app-name,
+        body.theme-cubex .app-sub,
+        body.theme-cubex .input-label,
+        body.theme-cubex .input-field input,
+        body.theme-cubex .input-field i,
+        body.theme-cubex .register-tab,
+        body.theme-cubex .preview-name,
+        body.theme-cubex .preview-nickname,
+        body.theme-cubex .preview-bio,
+        body.theme-cubex .preview-stat-value,
+        body.theme-cubex .preview-stat-label,
+        body.theme-cubex .settings-group-title,
+        body.theme-cubex .theme-name,
+        body.theme-cubex .loading-text,
+        body.theme-cubex .loading-status,
+        body.theme-cubex .menu-item span,
+        body.theme-cubex .main-menu-name,
+        body.theme-cubex .main-menu-handle {
+            color: #ffffff !important;
+        }
+        body.theme-cubex .input-field {
+            background: #2c2c2e;
+            border-color: #6b46c1;
+        }
+        body.theme-cubex .register-tabs {
+            background: #2d1b4a;
+        }
+        body.theme-cubex .register-tab.active {
+            background: #6b46c1;
+        }
+        body.theme-cubex .emoji-option.active {
+            border: 4px solid #6b46c1 !important;
+            background: #2d1b4a;
+        }
+
+        /* Остальные темы (aqua, sun, scarlet, purple, space) - аналогично расширены */
         body.theme-aqua {
             background: #e0f7fa;
         }
-        body.theme-aqua .auth-container {
+        body.theme-aqua .auth-container,
+        body.theme-aqua .modal-content,
+        body.theme-aqua .calendar-container,
+        body.theme-aqua .profile-preview-panel,
+        body.theme-aqua .main-menu {
             background: linear-gradient(145deg, #b2ebf2, #80deea);
             border-color: #4dd0e1;
+            color: #006064;
         }
 
         body.theme-sun {
             background: #fff3e0;
         }
-        body.theme-sun .auth-container {
+        body.theme-sun .auth-container,
+        body.theme-sun .modal-content,
+        body.theme-sun .calendar-container,
+        body.theme-sun .profile-preview-panel,
+        body.theme-sun .main-menu {
             background: linear-gradient(145deg, #ffe0b2, #ffcc80);
             border-color: #ffb74d;
+            color: #5d4037;
         }
 
         body.theme-scarlet {
             background: #ffebee;
         }
-        body.theme-scarlet .auth-container {
+        body.theme-scarlet .auth-container,
+        body.theme-scarlet .modal-content,
+        body.theme-scarlet .calendar-container,
+        body.theme-scarlet .profile-preview-panel,
+        body.theme-scarlet .main-menu {
             background: linear-gradient(145deg, #ffcdd2, #ef9a9a);
             border-color: #ef5350;
+            color: #b71c1c;
         }
 
         body.theme-purple {
             background: #f3e5f5;
         }
-        body.theme-purple .auth-container {
+        body.theme-purple .auth-container,
+        body.theme-purple .modal-content,
+        body.theme-purple .calendar-container,
+        body.theme-purple .profile-preview-panel,
+        body.theme-purple .main-menu {
             background: linear-gradient(145deg, #e1bee7, #ce93d8);
             border-color: #ba68c8;
+            color: #4a148c;
         }
 
         body.theme-space {
             background: #000000;
         }
-        body.theme-space .auth-container {
+        body.theme-space .auth-container,
+        body.theme-space .modal-content,
+        body.theme-space .calendar-container,
+        body.theme-space .profile-preview-panel,
+        body.theme-space .main-menu {
             background: #ffffff;
             border-color: #000000;
-        }
-
-        body.theme-cubex {
-            background: #0a0a0c;
-        }
-        body.theme-cubex .auth-container {
-            background: linear-gradient(145deg, #1e1e1e, #2d1b4a);
-            border-color: #6b46c1;
-        }
-        body.theme-cubex .auth-container,
-        body.theme-cubex .form-title,
-        body.theme-cubex .app-name,
-        body.theme-cubex .input-label,
-        body.theme-cubex .input-field input,
-        body.theme-cubex .modal-content {
-            color: #ffffff;
+            color: #1e1e1e;
         }
 
         /* ========== УБРАНА ЧЕРНАЯ ОБВОДКА ========== */
@@ -153,11 +264,6 @@
         .input-field:focus-within {
             border-color: #c0c8cf !important;
             background: #ffffff;
-            box-shadow: none !important;
-        }
-
-        .input-field input:focus {
-            outline: none !important;
             box-shadow: none !important;
         }
 
@@ -712,6 +818,7 @@
             gap: 0.75rem;
             margin-top: 0.5rem;
             padding: 0 0.5rem;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
         .policy-links {
@@ -859,6 +966,7 @@
             transform: translateX(-30px);
         }
 
+        /* ИСПРАВЛЕНИЕ: Панель предпросмотра справа */
         .profile-preview-panel {
             position: absolute;
             top: 0;
@@ -870,7 +978,7 @@
             padding: 1.5rem;
             transition: right 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
             box-shadow: -5px 0 25px rgba(0,0,0,0.03);
-            border-radius: 0 28px 28px 0;
+            border-radius: 28px 0 0 28px;
             overflow-y: auto;
         }
 
@@ -937,6 +1045,11 @@
             object-fit: cover;
         }
 
+        .preview-avatar i {
+            font-size: 2rem;
+            color: #6f767d;
+        }
+
         .preview-name {
             font-weight: 700;
             font-size: 1.1rem;
@@ -944,18 +1057,34 @@
             margin-left: 1rem;
         }
 
+        /* ИСПРАВЛЕНИЕ: Юзернейм через # */
         .preview-nickname {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: #6f767d;
             margin-left: 1rem;
             margin-bottom: 0.75rem;
+            font-family: monospace;
         }
 
+        .preview-nickname::before {
+            content: "#";
+            margin-right: 2px;
+            opacity: 0.8;
+        }
+
+        /* ИСПРАВЛЕНИЕ: Перенос строк в описании */
         .preview-bio {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             color: #4a525a;
             margin-left: 1rem;
+            margin-right: 1rem;
             margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 120px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
         }
 
         .preview-birthday {
@@ -991,34 +1120,36 @@
             color: #8e969e;
         }
 
+        /* ИСПРАВЛЕНИЕ: Кнопка предпросмотра справа снаружи */
         .preview-toggle-btn {
             position: absolute;
-            right: -20px;
+            right: -70px;
             top: 50%;
             transform: translateY(-50%);
             width: 140px;
             height: 44px;
             background: white;
-            border: 1px solid #eaeef2;
-            border-radius: 22px 0 0 22px;
+            border: 2px solid #6b46c1;
+            border-radius: 0 22px 22px 0;
             display: flex;
             align-items: center;
-            justify-content: flex-end;
-            padding-right: 16px;
+            justify-content: flex-start;
+            padding-left: 16px;
             cursor: pointer;
-            color: #1e1e1e;
-            box-shadow: -4px 4px 12px rgba(0,0,0,0.02);
+            color: #6b46c1;
+            font-weight: 600;
+            box-shadow: 4px 4px 12px rgba(0,0,0,0.05);
             transition: all 0.25s;
-            z-index: 10;
+            z-index: 20;
             gap: 8px;
             font-size: 0.85rem;
-            font-weight: 500;
         }
 
         .preview-toggle-btn:hover {
-            background: #f5f7f9;
-            box-shadow: -6px 6px 16px rgba(0,0,0,0.05);
-            right: -22px;
+            background: #6b46c1;
+            color: white;
+            right: -72px;
+            box-shadow: 6px 6px 16px rgba(107, 70, 193, 0.2);
         }
 
         .preview-toggle-btn i {
@@ -1297,10 +1428,22 @@
             margin-bottom: 0.5rem;
         }
 
+        /* ИСПРАВЛЕНИЕ: Анимация календаря */
         .calendar-days {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
             gap: 4px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .calendar-days.fade-out {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .calendar-days.fade-in {
+            opacity: 1;
+            transform: scale(1);
         }
 
         .calendar-day {
@@ -1329,6 +1472,32 @@
 
         .calendar-day.empty:hover {
             background: transparent;
+        }
+
+        /* ИСПРАВЛЕНИЕ: Кнопка продолжения (активна только после выбора даты) */
+        .calendar-continue-btn {
+            background: #101010;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            padding: 0.9rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            opacity: 0.5;
+            pointer-events: none;
+            transition: opacity 0.3s ease, background 0.15s;
+        }
+
+        .calendar-continue-btn.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .calendar-continue-btn:hover {
+            background: #2b2f33;
         }
 
         .calendar-years {
@@ -1449,22 +1618,26 @@
             min-height: 60px;
         }
 
+        /* ИСПРАВЛЕНИЕ: Анимации иконок загрузки */
         .loading-icon {
             font-size: 2.5rem;
-            color: #1b1f23;
-            animation: bounce 1.4s infinite;
+            animation: float 2s infinite ease-in-out;
         }
 
-        .loading-icon:nth-child(1) { animation-delay: 0s; }
-        .loading-icon:nth-child(2) { animation-delay: 0.2s; }
-        .loading-icon:nth-child(3) { animation-delay: 0.4s; }
-        .loading-icon:nth-child(4) { animation-delay: 0.6s; }
-        .loading-icon:nth-child(5) { animation-delay: 0.8s; }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
         }
+
+        .loading-icon:nth-child(1) { animation-delay: 0s; color: #6b46c1; }
+        .loading-icon:nth-child(2) { animation-delay: 0.2s; color: #4a90e2; }
+        .loading-icon:nth-child(3) { animation-delay: 0.4s; color: #50c878; }
+        .loading-icon:nth-child(4) { animation-delay: 0.6s; color: #f39c12; }
+        .loading-icon:nth-child(5) { animation-delay: 0.8s; color: #e74c3c; }
 
         .loading-text {
             font-size: 1.5rem;
@@ -1586,6 +1759,7 @@
             color: #2a3138;
         }
 
+        /* ИСПРАВЛЕНИЕ: Видимый прямоугольник для эмодзи */
         .emoji-style {
             display: flex;
             gap: 1rem;
@@ -1604,12 +1778,14 @@
             justify-content: center;
             gap: 6px;
             cursor: pointer;
-            transition: all 0.2s, background 0.3s ease, color 0.3s ease;
+            transition: all 0.2s;
+            border: 2px solid transparent;
         }
 
         .emoji-option.active {
+            border: 4px solid #101010 !important;
             background: white;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
         .slider-container {
@@ -1710,6 +1886,89 @@
         .dot-dnd { background: #ff3b30; }
         .dot-offline { background: #8e8e93; }
 
+        /* ========== ГЛАВНОЕ МЕНЮ ========== */
+        .main-menu {
+            max-width: 480px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            border: 1px solid #eaeef2;
+            display: none;
+            margin-top: 1rem;
+            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        .main-menu.active {
+            display: block;
+        }
+
+        .main-menu-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eaeef2;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .main-menu-avatar {
+            width: 50px;
+            height: 50px;
+            background: #d0d6dc;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-menu-avatar i {
+            font-size: 1.8rem;
+            color: #6f767d;
+        }
+
+        .main-menu-user {
+            flex: 1;
+        }
+
+        .main-menu-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .main-menu-handle {
+            font-size: 0.8rem;
+            color: #6f767d;
+        }
+
+        .main-menu-handle::before {
+            content: "#";
+            margin-right: 2px;
+        }
+
+        .menu-items {
+            padding: 1rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 16px;
+            color: #1e1e1e;
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background: #f1f3f5;
+        }
+
+        .menu-item i {
+            width: 24px;
+            text-align: center;
+            color: #6f767d;
+        }
+
         @media (max-width: 480px) {
             body {
                 padding: 0.75rem;
@@ -1764,9 +2023,13 @@
 
             .preview-toggle-btn {
                 width: 100px;
-                right: -10px;
+                right: -50px;
                 font-size: 0.75rem;
-                padding-right: 8px;
+                padding-left: 8px;
+            }
+            
+            .preview-toggle-btn:hover {
+                right: -52px;
             }
         }
 
@@ -1800,6 +2063,16 @@
                 right: -10px;
                 width: 200px;
                 padding: 1rem;
+            }
+
+            .preview-toggle-btn {
+                width: 80px;
+                right: -40px;
+                padding-left: 6px;
+            }
+            
+            .preview-toggle-btn span {
+                display: none;
             }
         }
 
@@ -2282,9 +2555,9 @@
             <div class="profile-setup-container">
                 <!-- Основная часть настройки -->
                 <div class="profile-setup-main" id="profileSetupMain">
-                    <div class="profile-setup-header">
-                        <div class="profile-setup-title">Давайте настроим ваш профиль</div>
-                        <div class="profile-setup-sub">Сделайте его уникальным — как вы</div>
+                    <div style="text-align: center; margin-bottom: 1.5rem;">
+                        <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem;">Давайте настроим ваш профиль</div>
+                        <div style="font-size: 0.9rem; color: #6f767d;">Сделайте его уникальным — как вы</div>
                     </div>
 
                     <!-- Аватар -->
@@ -2299,7 +2572,7 @@
                         </div>
                     </div>
 
-                    <!-- Обложка (за аватаркой) -->
+                    <!-- Обложка -->
                     <div class="cover-section">
                         <div class="cover-preview" id="coverUploadBtn">
                             <i class="fas fa-cloud-upload-alt"></i>
@@ -2353,13 +2626,14 @@
                     </div>
                 </div>
 
-                <!-- Кнопка предпросмотра -->
+                <!-- КНОПКА ПРЕДПРОСМОТРА - СПРАВА СНАРУЖИ -->
                 <div class="preview-toggle-btn" id="previewToggleBtn">
+                    <i class="fas fa-eye"></i>
                     <span>Предпросмотр</span>
                     <i class="fas fa-chevron-right"></i>
                 </div>
 
-                <!-- Панель предпросмотра -->
+                <!-- ПАНЕЛЬ ПРЕДПРОСМОТРА - ОТКРЫВАЕТСЯ СПРАВА -->
                 <div class="profile-preview-panel" id="previewPanel">
                     <div class="preview-header">
                         <span class="preview-title">Предпросмотр профиля</span>
@@ -2367,13 +2641,15 @@
                     </div>
                     <div class="preview-card">
                         <div class="preview-cover" id="previewCover" style="background: linear-gradient(45deg, #667eea, #764ba2);"></div>
-                        <div class="preview-avatar" id="previewAvatar"></div>
+                        <div class="preview-avatar" id="previewAvatar">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
                         <div class="preview-name" id="previewName">Алексей</div>
-                        <div class="preview-nickname" id="previewNickname">@alex_cube</div>
+                        <div class="preview-nickname" id="previewNickname">alex_cube</div>
                         <div class="preview-bio" id="previewBio"></div>
                         <div class="preview-birthday" id="previewBirthday">
                             <i class="fas fa-cake-candles"></i> 
-                            <span id="previewBirthdayText"></span>
+                            <span id="previewBirthdayText">Не указана</span>
                         </div>
                         <div class="preview-stats">
                             <div class="preview-stat">
@@ -2419,6 +2695,12 @@
                 <div>Вс</div>
             </div>
             <div class="calendar-days" id="calendarDays"></div>
+            
+            <!-- КНОПКА ПРОДОЛЖИТЬ - АКТИВНА ТОЛЬКО ПОСЛЕ ВЫБОРА ДАТЫ -->
+            <button id="calendarContinueBtn" class="calendar-continue-btn">
+                <i class="fas fa-check"></i> Продолжить
+            </button>
+            
             <div style="margin-top: 1.5rem;">
                 <div style="font-weight: 600; margin-bottom: 0.5rem;">Год</div>
                 <div class="calendar-years" id="calendarYears"></div>
@@ -2443,7 +2725,7 @@
                     <i class="fas fa-palette"></i> Тема оформления
                 </div>
                 <div class="theme-grid">
-                    <div class="theme-option" data-theme="light">
+                    <div class="theme-option active" data-theme="light">
                         <div class="theme-color" style="background: #ffffff; border: 2px solid #e4e8ec;"></div>
                         <div class="theme-name">Светлая</div>
                     </div>
@@ -2611,6 +2893,41 @@
                 <div class="loading-bar" id="loadingBar"></div>
             </div>
             <div class="loading-status" id="loadingStatus">0%</div>
+        </div>
+    </div>
+
+    <!-- ========== ГЛАВНОЕ МЕНЮ ========== -->
+    <div id="mainMenu" class="main-menu">
+        <div class="main-menu-header">
+            <div class="main-menu-avatar">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+            <div class="main-menu-user">
+                <div class="main-menu-name" id="menuDisplayName">CubeX User</div>
+                <div class="main-menu-handle" id="menuUsername">cubex_user</div>
+            </div>
+        </div>
+        <div class="menu-items">
+            <div class="menu-item">
+                <i class="fas fa-comment"></i>
+                <span>Чаты</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Контакты</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-bell"></i>
+                <span>Уведомления</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-gear"></i>
+                <span>Настройки</span>
+            </div>
+            <div class="menu-item" onclick="logout()">
+                <i class="fas fa-sign-out"></i>
+                <span>Выйти</span>
+            </div>
         </div>
     </div>
 
@@ -2927,7 +3244,6 @@
                         if (enteredCode === window.lastSentCode) {
                             codeField.classList.remove('error-field');
                             codeErrorText.classList.add('hidden');
-                            // НЕ открываем настройки профиля при входе
                             showLogin();
                             alert('✅ Вход выполнен!');
                         } else {
@@ -3003,7 +3319,6 @@
                         usersDB.phones.push(phone);
                         codeField.classList.remove('error-field');
                         codeErrorText.classList.add('hidden');
-                        // Открываем настройки профиля ТОЛЬКО при регистрации
                         openProfileSetupModal();
                     } else {
                         codeField.classList.add('error-field');
@@ -3048,7 +3363,7 @@
                 const username = document.getElementById('username');
                 if (username && username.value) {
                     document.getElementById('profileNickname').value = username.value;
-                    document.getElementById('previewNickname').innerText = '@' + username.value;
+                    document.getElementById('previewNickname').innerText = username.value;
                 }
                 
                 // Сброс предпросмотра
@@ -3089,11 +3404,12 @@
                 });
                 
                 document.getElementById('profileNickname').addEventListener('input', function(e) {
-                    document.getElementById('previewNickname').innerText = '@' + (e.target.value || 'alex_cube');
+                    document.getElementById('previewNickname').innerText = e.target.value || 'alex_cube';
                 });
                 
                 document.getElementById('profileBio').addEventListener('input', function(e) {
-                    document.getElementById('previewBio').innerText = e.target.value;
+                    const bioText = e.target.value || '';
+                    document.getElementById('previewBio').innerHTML = bioText.replace(/\n/g, '<br>') || 'Расскажите немного о себе...';
                 });
             }
 
@@ -3195,44 +3511,10 @@
             let currentDate = new Date();
             let selectedDate = null;
 
-            function initCalendar() {
-                const birthdayField = document.getElementById('birthdayField');
-                const calendarModal = document.getElementById('calendarModal');
-                
-                birthdayField.addEventListener('click', function() {
-                    renderCalendar();
-                    calendarModal.classList.add('active');
-                });
-                
-                document.getElementById('closeCalendarBtn').addEventListener('click', function() {
-                    calendarModal.classList.remove('active');
-                });
-                
-                document.getElementById('prevMonthBtn').addEventListener('click', function() {
-                    currentDate.setMonth(currentDate.getMonth() - 1);
-                    renderCalendar();
-                });
-                
-                document.getElementById('nextMonthBtn').addEventListener('click', function() {
-                    currentDate.setMonth(currentDate.getMonth() + 1);
-                    renderCalendar();
-                });
-                
-                // Годы
-                const yearsContainer = document.getElementById('calendarYears');
-                const currentYear = new Date().getFullYear();
-                for (let year = currentYear - 80; year <= currentYear; year++) {
-                    const yearEl = document.createElement('div');
-                    yearEl.className = 'calendar-year' + (year === currentDate.getFullYear() ? ' selected' : '');
-                    yearEl.textContent = year;
-                    yearEl.onclick = function() {
-                        document.querySelectorAll('.calendar-year').forEach(el => el.classList.remove('selected'));
-                        this.classList.add('selected');
-                        currentDate.setFullYear(parseInt(this.textContent));
-                        renderCalendar();
-                    };
-                    yearsContainer.appendChild(yearEl);
-                }
+            // Функция для получения названия месяца
+            function getMonthName(month) {
+                const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+                return months[month];
             }
 
             function renderCalendar() {
@@ -3282,35 +3564,105 @@
                         document.getElementById('previewBirthdayText').innerText = formattedDate;
                         document.getElementById('previewBirthday').style.display = 'flex';
                         
-                        document.getElementById('calendarModal').classList.remove('active');
+                        // АКТИВИРУЕМ КНОПКУ ПРОДОЛЖИТЬ
+                        document.getElementById('calendarContinueBtn').classList.add('active');
                     };
                     
                     daysContainer.appendChild(dayEl);
                 }
             }
 
+            // ИСПРАВЛЕНИЕ: Анимация перелистывания
+            function renderCalendarWithAnimation() {
+                const daysContainer = document.getElementById('calendarDays');
+                daysContainer.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    renderCalendar();
+                    daysContainer.classList.remove('fade-out');
+                    daysContainer.classList.add('fade-in');
+                    
+                    setTimeout(() => {
+                        daysContainer.classList.remove('fade-in');
+                    }, 300);
+                }, 250);
+            }
+
+            function initCalendar() {
+                const birthdayField = document.getElementById('birthdayField');
+                const calendarModal = document.getElementById('calendarModal');
+                const continueBtn = document.getElementById('calendarContinueBtn');
+                
+                birthdayField.addEventListener('click', function() {
+                    selectedDate = null;
+                    renderCalendar();
+                    calendarModal.classList.add('active');
+                    continueBtn.classList.remove('active');
+                });
+                
+                document.getElementById('closeCalendarBtn').addEventListener('click', function() {
+                    calendarModal.classList.remove('active');
+                });
+                
+                // ИСПРАВЛЕНИЕ: Используем анимированную версию
+                document.getElementById('prevMonthBtn').addEventListener('click', function() {
+                    currentDate.setMonth(currentDate.getMonth() - 1);
+                    renderCalendarWithAnimation();
+                });
+                
+                document.getElementById('nextMonthBtn').addEventListener('click', function() {
+                    currentDate.setMonth(currentDate.getMonth() + 1);
+                    renderCalendarWithAnimation();
+                });
+                
+                // Кнопка продолжения
+                continueBtn.addEventListener('click', function() {
+                    if (selectedDate) {
+                        calendarModal.classList.remove('active');
+                    }
+                });
+                
+                // Годы
+                const yearsContainer = document.getElementById('calendarYears');
+                const currentYear = new Date().getFullYear();
+                for (let year = currentYear - 80; year <= currentYear; year++) {
+                    const yearEl = document.createElement('div');
+                    yearEl.className = 'calendar-year' + (year === currentDate.getFullYear() ? ' selected' : '');
+                    yearEl.textContent = year;
+                    yearEl.onclick = function() {
+                        document.querySelectorAll('.calendar-year').forEach(el => el.classList.remove('selected'));
+                        this.classList.add('selected');
+                        currentDate.setFullYear(parseInt(this.textContent));
+                        renderCalendarWithAnimation();
+                    };
+                    yearsContainer.appendChild(yearEl);
+                }
+            }
+
             // ========== ТЕМЫ ==========
+            function setTheme(theme) {
+                body.className = '';
+                body.classList.add(`theme-${theme}`);
+                localStorage.setItem('cubex_theme', theme);
+                
+                document.querySelectorAll('.theme-option').forEach(opt => {
+                    opt.classList.remove('active');
+                    if (opt.dataset.theme === theme) {
+                        opt.classList.add('active');
+                    }
+                });
+            }
+
             function initThemes() {
                 const themeOptions = document.querySelectorAll('.theme-option');
                 const savedTheme = localStorage.getItem('cubex_theme') || 'light';
                 
-                // Применяем сохраненную тему
-                body.className = `theme-${savedTheme}`;
-                themeOptions.forEach(opt => {
-                    if (opt.dataset.theme === savedTheme) {
-                        opt.classList.add('active');
-                    }
-                });
+                setTheme(savedTheme);
                 
                 themeOptions.forEach(option => {
                     option.addEventListener('click', function() {
                         const theme = this.dataset.theme;
-                        
-                        themeOptions.forEach(opt => opt.classList.remove('active'));
-                        this.classList.add('active');
-                        
-                        body.className = `theme-${theme}`;
-                        localStorage.setItem('cubex_theme', theme);
+                        setTheme(theme);
                     });
                 });
             }
@@ -3389,11 +3741,11 @@
                 const loadingIcons = document.getElementById('loadingIcons');
                 
                 const steps = [
-                    { text: 'Настраиваем мессенджер под вас', icons: ['fa-cube', 'fa-cog', 'fa-sliders-h'] },
-                    { text: 'Задаём стиль приложению', icons: ['fa-paint-brush', 'fa-palette', 'fa-brush'] },
-                    { text: 'Последние штрихи', icons: ['fa-magic', 'fa-wand-magic-sparkles', 'fa-star'] },
-                    { text: 'Еще чуть-чуть...', icons: ['fa-spinner', 'fa-sync-alt', 'fa-hourglass-half'] },
-                    { text: 'Готово!', icons: ['fa-check-circle', 'fa-check', 'fa-circle-check'] }
+                    { text: 'Настраиваем мессенджер под вас', progress: 0 },
+                    { text: 'Задаём стиль приложению', progress: 25 },
+                    { text: 'Последние штрихи', progress: 55 },
+                    { text: 'Еще чуть-чуть...', progress: 85 },
+                    { text: 'Готово!', progress: 100 }
                 ];
                 
                 overlay.classList.add('active');
@@ -3402,16 +3754,8 @@
                 function updateStep() {
                     if (step < steps.length) {
                         loadingText.textContent = steps[step].text;
-                        
-                        // Обновляем иконки
-                        loadingIcons.innerHTML = steps[step].icons.map(icon => 
-                            `<i class="fas ${icon} loading-icon"></i>`
-                        ).join('');
-                        
-                        const progress = ((step + 1) / steps.length) * 100;
-                        loadingBar.style.width = progress + '%';
-                        loadingStatus.textContent = Math.round(progress) + '%';
-                        
+                        loadingBar.style.width = steps[step].progress + '%';
+                        loadingStatus.textContent = steps[step].progress + '%';
                         step++;
                         setTimeout(updateStep, 1500);
                     } else {
@@ -3424,6 +3768,37 @@
                 
                 updateStep();
             }
+
+            // ========== ЗАВЕРШЕНИЕ НАСТРОЙКИ И ПЕРЕХОД В ГЛАВНОЕ МЕНЮ ==========
+            function completeSetup() {
+                if (window.pendingRegistration) {
+                    usersDB.emails.push(window.pendingRegistration.email);
+                    usersDB.usernames.push(window.pendingRegistration.username);
+                    delete window.pendingRegistration;
+                }
+                
+                showLoadingScreen(function() {
+                    // Скрываем контейнер авторизации
+                    document.getElementById('authContainer').style.display = 'none';
+                    document.getElementById('footerLinks').style.display = 'none';
+                    // Показываем главное меню
+                    document.getElementById('mainMenu').classList.add('active');
+                    
+                    // Обновляем данные в меню
+                    const displayName = document.getElementById('profileName').value || 'CubeX User';
+                    const username = document.getElementById('profileNickname').value || 'cubex_user';
+                    document.getElementById('menuDisplayName').innerText = displayName;
+                    document.getElementById('menuUsername').innerText = username;
+                });
+            }
+
+            // ========== ВЫХОД ИЗ ГЛАВНОГО МЕНЮ ==========
+            window.logout = function() {
+                document.getElementById('mainMenu').classList.remove('active');
+                document.getElementById('authContainer').style.display = 'block';
+                document.getElementById('footerLinks').style.display = 'flex';
+                showLogin();
+            };
 
             // ========== МОДАЛКИ ПОЛИТИКИ И УСЛОВИЙ ==========
             function initModals() {
@@ -3591,7 +3966,6 @@
                             return;
                         }
                         
-                        // НЕ добавляем в БД сразу, только после настройки профиля и тем
                         window.pendingRegistration = {
                             firstName,
                             username,
@@ -3705,19 +4079,6 @@
                 document.getElementById('appleLoginBtn').addEventListener('click', window.handleAppleLogin);
                 document.getElementById('googleRegisterBtn').addEventListener('click', window.handleGoogleLogin);
                 document.getElementById('appleRegisterBtn').addEventListener('click', window.handleAppleLogin);
-            }
-
-            // ========== ЗАВЕРШЕНИЕ НАСТРОЙКИ ==========
-            function completeSetup() {
-                if (window.pendingRegistration) {
-                    usersDB.emails.push(window.pendingRegistration.email);
-                    usersDB.usernames.push(window.pendingRegistration.username);
-                    delete window.pendingRegistration;
-                }
-                
-                showLoadingScreen(function() {
-                    showLogin();
-                });
             }
 
             // ========== ИНИЦИАЛИЗАЦИЯ ==========
