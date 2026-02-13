@@ -25,7 +25,28 @@
             min-height: 100vh;
             padding: 1rem;
             color: #1e1e1e;
-            transition: background 0.3s ease, color 0.3s ease;
+            transition: background 0.3s ease, color 0.3s ease, font-size 0.2s ease;
+        }
+
+        /* Скрываем скроллбар, но оставляем возможность прокрутки */
+        .modal-content,
+        .profile-preview-panel,
+        .customize-section,
+        .calendar-years,
+        .menu-items,
+        .preview-card,
+        .bio-textarea {
+            -ms-overflow-style: none;  /* IE и Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .modal-content::-webkit-scrollbar,
+        .profile-preview-panel::-webkit-scrollbar,
+        .customize-section::-webkit-scrollbar,
+        .calendar-years::-webkit-scrollbar,
+        .menu-items::-webkit-scrollbar,
+        .preview-card::-webkit-scrollbar,
+        .bio-textarea::-webkit-scrollbar {
+            display: none;  /* Chrome, Safari, Opera */
         }
 
         .auth-container {
@@ -43,12 +64,13 @@
                         padding 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
                         background 0.3s ease,
                         border-color 0.3s ease,
-                        box-shadow 0.3s ease;
+                        box-shadow 0.3s ease,
+                        border-radius 0.3s ease;
             will-change: height, min-height;
             overflow: hidden;
         }
 
-        /* ========== ИСПРАВЛЕННЫЕ ТЕМЫ - ВЛИЯЮТ НА ВСЁ ========== */
+        /* ========== ТЕМЫ: ПОЛНОСТЬЮ ПЕРЕРАБОТАНЫ, ВЛИЯЮТ НА ВСЁ ========== */
         body.theme-light {
             background: #f5f7fa;
             color: #1e1e1e;
@@ -65,10 +87,30 @@
             border-color: #eaeef2;
             color: #1e1e1e;
         }
+        body.theme-light .action-btn {
+            background: #1b1f23;
+            border-color: #1b1f23;
+            color: white;
+        }
+        body.theme-light .action-btn i {
+            color: white;
+        }
+        body.theme-light .alt-btn {
+            background: #fafcfc;
+            border-color: #dee3e8;
+            color: #2a3138;
+        }
+        body.theme-light .alt-btn i {
+            color: #5f6a74;
+        }
+        body.theme-light .password-toggle i,
+        body.theme-light .input-field i {
+            color: #8e969e;
+        }
 
         body.theme-dark {
             background: #0a0a0c;
-            color: #ffffff;
+            color: #f0f0f0;
         }
         body.theme-dark .auth-container,
         body.theme-dark .modal-content,
@@ -77,9 +119,7 @@
         body.theme-dark .crop-container,
         body.theme-dark .loading-overlay,
         body.theme-dark .main-menu,
-        body.theme-dark .footer-links,
-        body.theme-dark .policy-links a,
-        body.theme-dark .copyright {
+        body.theme-dark .footer-links {
             background: #1c1c1e;
             border-color: #3a3a3c;
             color: #ffffff !important;
@@ -102,7 +142,13 @@
         body.theme-dark .loading-status,
         body.theme-dark .menu-item span,
         body.theme-dark .main-menu-name,
-        body.theme-dark .main-menu-handle {
+        body.theme-dark .main-menu-handle,
+        body.theme-dark .policy-links a,
+        body.theme-dark .copyright,
+        body.theme-dark .modal-title,
+        body.theme-dark .modal-text,
+        body.theme-dark .modal-subtitle,
+        body.theme-dark .modal-list li {
             color: #ffffff !important;
         }
         body.theme-dark .input-field {
@@ -110,7 +156,7 @@
             border-color: #3a3a3c;
         }
         body.theme-dark .input-field input::placeholder {
-            color: #7c7c82;
+            color: #a0a0a5;
         }
         body.theme-dark .register-tabs {
             background: #2c2c2e;
@@ -135,6 +181,25 @@
             border-color: #6b46c1;
             background: #2c2c2e;
         }
+        body.theme-dark .alt-btn {
+            background: #2c2c2e;
+            border-color: #3a3a3c;
+            color: #ffffff;
+        }
+        body.theme-dark .alt-btn i {
+            color: #aaa;
+        }
+        body.theme-dark .action-btn {
+            background: #6b46c1;
+            border-color: #6b46c1;
+            color: white;
+        }
+        body.theme-dark .action-btn i {
+            color: white;
+        }
+        body.theme-dark .password-toggle i {
+            color: #aaa;
+        }
 
         body.theme-cubex {
             background: #0a0a0c;
@@ -147,11 +212,9 @@
         body.theme-cubex .crop-container,
         body.theme-cubex .loading-overlay,
         body.theme-cubex .main-menu,
-        body.theme-cubex .footer-links,
-        body.theme-cubex .policy-links a,
-        body.theme-cubex .copyright {
+        body.theme-cubex .footer-links {
             background: linear-gradient(145deg, #1e1e1e, #2d1b4a);
-            border-color: #6b46c1;
+            border-color: #9a7bcc;
             color: #ffffff !important;
         }
         body.theme-cubex .form-title,
@@ -159,7 +222,6 @@
         body.theme-cubex .app-sub,
         body.theme-cubex .input-label,
         body.theme-cubex .input-field input,
-        body.theme-cubex .input-field i,
         body.theme-cubex .register-tab,
         body.theme-cubex .preview-name,
         body.theme-cubex .preview-nickname,
@@ -172,88 +234,153 @@
         body.theme-cubex .loading-status,
         body.theme-cubex .menu-item span,
         body.theme-cubex .main-menu-name,
-        body.theme-cubex .main-menu-handle {
+        body.theme-cubex .main-menu-handle,
+        body.theme-cubex .policy-links a,
+        body.theme-cubex .copyright,
+        body.theme-cubex .modal-title,
+        body.theme-cubex .modal-text,
+        body.theme-cubex .modal-subtitle,
+        body.theme-cubex .modal-list li,
+        body.theme-cubex .input-field i,
+        body.theme-cubex .password-toggle i {
             color: #ffffff !important;
         }
         body.theme-cubex .input-field {
             background: #2c2c2e;
-            border-color: #6b46c1;
+            border-color: #9a7bcc;
+        }
+        body.theme-cubex .input-field input::placeholder {
+            color: #b0a0d0;
         }
         body.theme-cubex .register-tabs {
             background: #2d1b4a;
         }
         body.theme-cubex .register-tab.active {
-            background: #6b46c1;
+            background: #9a7bcc;
+            color: white;
         }
         body.theme-cubex .emoji-option.active {
-            border: 4px solid #6b46c1 !important;
+            border: 4px solid #9a7bcc !important;
             background: #2d1b4a;
         }
+        body.theme-cubex .alt-btn {
+            background: #2d1b4a;
+            border-color: #9a7bcc;
+            color: white;
+        }
+        body.theme-cubex .alt-btn i {
+            color: #ffffff;
+        }
+        body.theme-cubex .action-btn {
+            background: #9a7bcc;
+            border-color: #9a7bcc;
+            color: white;
+        }
+        body.theme-cubex .action-btn i {
+            color: white;
+        }
 
-        /* Остальные темы (aqua, sun, scarlet, purple, space) - аналогично расширены */
+        /* Остальные темы — полный охват */
         body.theme-aqua {
-            background: #e0f7fa;
+            background: #b2ebf2;
+            color: #006064;
         }
         body.theme-aqua .auth-container,
         body.theme-aqua .modal-content,
         body.theme-aqua .calendar-container,
         body.theme-aqua .profile-preview-panel,
-        body.theme-aqua .main-menu {
+        body.theme-aqua .main-menu,
+        body.theme-aqua .footer-links {
             background: linear-gradient(145deg, #b2ebf2, #80deea);
-            border-color: #4dd0e1;
-            color: #006064;
+            border-color: #0097a7;
+            color: #003f4a;
+        }
+        body.theme-aqua .input-field { background: #e0f7fa; }
+        body.theme-aqua .register-tabs { background: #b2ebf2; }
+        body.theme-aqua .action-btn {
+            background: #0097a7;
+            border-color: #0097a7;
         }
 
         body.theme-sun {
-            background: #fff3e0;
+            background: #ffe0b2;
+            color: #5d4037;
         }
         body.theme-sun .auth-container,
         body.theme-sun .modal-content,
         body.theme-sun .calendar-container,
         body.theme-sun .profile-preview-panel,
-        body.theme-sun .main-menu {
+        body.theme-sun .main-menu,
+        body.theme-sun .footer-links {
             background: linear-gradient(145deg, #ffe0b2, #ffcc80);
             border-color: #ffb74d;
-            color: #5d4037;
+            color: #3e2a1f;
+        }
+        body.theme-sun .input-field { background: #fff3e0; }
+        body.theme-sun .action-btn {
+            background: #ff9800;
+            border-color: #ff9800;
         }
 
         body.theme-scarlet {
-            background: #ffebee;
+            background: #ffcdd2;
+            color: #b71c1c;
         }
         body.theme-scarlet .auth-container,
         body.theme-scarlet .modal-content,
         body.theme-scarlet .calendar-container,
         body.theme-scarlet .profile-preview-panel,
-        body.theme-scarlet .main-menu {
+        body.theme-scarlet .main-menu,
+        body.theme-scarlet .footer-links {
             background: linear-gradient(145deg, #ffcdd2, #ef9a9a);
             border-color: #ef5350;
-            color: #b71c1c;
+            color: #6d0f0f;
+        }
+        body.theme-scarlet .input-field { background: #ffebee; }
+        body.theme-scarlet .action-btn {
+            background: #d32f2f;
+            border-color: #d32f2f;
         }
 
         body.theme-purple {
-            background: #f3e5f5;
+            background: #e1bee7;
+            color: #4a148c;
         }
         body.theme-purple .auth-container,
         body.theme-purple .modal-content,
         body.theme-purple .calendar-container,
         body.theme-purple .profile-preview-panel,
-        body.theme-purple .main-menu {
+        body.theme-purple .main-menu,
+        body.theme-purple .footer-links {
             background: linear-gradient(145deg, #e1bee7, #ce93d8);
-            border-color: #ba68c8;
-            color: #4a148c;
+            border-color: #ab47bc;
+            color: #3c096c;
+        }
+        body.theme-purple .action-btn {
+            background: #7b1fa2;
+            border-color: #7b1fa2;
         }
 
         body.theme-space {
             background: #000000;
+            color: #ffffff;
         }
         body.theme-space .auth-container,
         body.theme-space .modal-content,
         body.theme-space .calendar-container,
         body.theme-space .profile-preview-panel,
-        body.theme-space .main-menu {
-            background: #ffffff;
-            border-color: #000000;
-            color: #1e1e1e;
+        body.theme-space .main-menu,
+        body.theme-space .footer-links {
+            background: #121212;
+            border-color: #2c2c2c;
+            color: #ffffff;
+        }
+        body.theme-space .input-field { background: #1e1e1e; border-color: #3a3a3c; }
+        body.theme-space .input-field input { color: #fff; }
+        body.theme-space .input-field input::placeholder { color: #aaa; }
+        body.theme-space .action-btn {
+            background: #333333;
+            border-color: #444444;
         }
 
         /* ========== УБРАНА ЧЕРНАЯ ОБВОДКА ========== */
@@ -344,7 +471,7 @@
             gap: 4px;
         }
 
-        /* ===== ВЕСЬ ТВОЙ ДИЗАЙН ===== */
+        /* ===== ВЕСЬ ДИЗАЙН ===== */
         .logo-section {
             display: flex;
             flex-direction: column;
@@ -478,7 +605,7 @@
             border: 1.5px solid #e4e8ec;
             border-radius: 18px;
             padding: 0.65rem 1.2rem;
-            transition: border 0.15s ease, background 0.15s ease, color 0.3s ease;
+            transition: border 0.15s ease, background 0.15s ease, color 0.3s ease, border-radius 0.3s ease;
         }
 
         .input-field i {
@@ -560,7 +687,7 @@
             background: #f2f5f7;
             padding: 4px;
             border-radius: 28px;
-            transition: background 0.3s ease;
+            transition: background 0.3s ease, border-radius 0.3s ease;
         }
 
         .register-tab {
@@ -638,7 +765,7 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            transition: 0.18s, background 0.3s ease, border-color 0.3s ease;
+            transition: 0.18s, background 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease;
             cursor: pointer;
             letter-spacing: 0.2px;
             margin-bottom: 1.4rem;
@@ -680,7 +807,7 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            transition: 0.15s, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+            transition: 0.15s, background 0.3s ease, border-color 0.3s ease, color 0.3s ease, border-radius 0.3s ease;
             cursor: pointer;
             width: 100%;
             outline: none !important;
@@ -706,6 +833,9 @@
             font-weight: 450;
             cursor: pointer;
             transition: color 0.3s ease;
+        }
+        input[type="checkbox"] {
+            transition: border-radius 0.3s ease;
         }
 
         .checkbox-label input {
@@ -818,7 +948,7 @@
             gap: 0.75rem;
             margin-top: 0.5rem;
             padding: 0 0.5rem;
-            transition: background 0.3s ease, color 0.3s ease;
+            transition: background 0.3s ease, color 0.3s ease, border-radius 0.3s ease;
         }
 
         .policy-links {
@@ -884,7 +1014,7 @@
             overflow-y: auto;
             box-shadow: 0 20px 40px rgba(0,0,0,0.08);
             border: 1px solid #eaeef2;
-            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, border-radius 0.3s ease;
         }
 
         .modal-title {
@@ -937,7 +1067,7 @@
             cursor: pointer;
             padding: 0.6rem 1.5rem;
             border-radius: 30px;
-            transition: background 0.15s, background 0.3s ease;
+            transition: background 0.15s, background 0.3s ease, border-radius 0.3s ease;
             font-weight: 600;
             outline: none !important;
         }
@@ -966,24 +1096,74 @@
             transform: translateX(-30px);
         }
 
-        /* ИСПРАВЛЕНИЕ: Панель предпросмотра справа */
+        /* ========== ПАНЕЛЬ ПРЕДПРОСМОТРА: ВЕРТИКАЛЬНАЯ, ЗАКРУГЛЕНА СПРАВА ========== */
         .profile-preview-panel {
             position: absolute;
             top: 0;
-            right: -320px;
+            right: -440px; /* за пределами справа */
             width: 280px;
             height: 100%;
             background: white;
             border-left: 1px solid #eaeef2;
             padding: 1.5rem;
-            transition: right 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+            transition: right 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), border-radius 0.3s ease, background 0.3s ease, border-color 0.3s ease;
             box-shadow: -5px 0 25px rgba(0,0,0,0.03);
-            border-radius: 28px 0 0 28px;
+            border-radius: 28px 0 0 28px; /* закругление справа */
+            border-top-right-radius: 28px;
+            border-bottom-right-radius: 28px;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
             overflow-y: auto;
         }
 
         .profile-preview-panel.active {
-            right: -40px;
+            right: -40px; /* выезжает */
+        }
+
+        /* ========== НОВАЯ КНОПКА ПРЕДПРОСМОТРА: ВЕРТИКАЛЬНАЯ, ВЫСТУПАЮЩАЯ ========== */
+        .preview-toggle-btn {
+            position: absolute;
+            right: -60px; /* выступает за пределы контейнера */
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 140px;
+            background: #6b46c1;
+            border: 2px solid #6b46c1;
+            border-radius: 30px; /* закругленные края */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+            box-shadow: 4px 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.25s ease, border-radius 0.3s ease;
+            z-index: 30;
+            gap: 10px;
+            line-height: 1;
+            border-left: none;
+        }
+
+        .preview-toggle-btn i {
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .preview-toggle-btn:hover {
+            background: #5a3aa8;
+            border-color: #5a3aa8;
+            right: -62px;
+            box-shadow: 6px 6px 18px rgba(107, 70, 193, 0.3);
+        }
+
+        .preview-toggle-btn.active {
+            background: #5a3aa8;
+            right: -40px; /* сдвигается, когда панель открыта */
+        }
+        .preview-toggle-btn.active i {
+            transform: rotate(180deg); /* поворачиваем стрелку */
         }
 
         .preview-header {
@@ -1014,6 +1194,9 @@
             border-radius: 24px;
             padding: 1.2rem;
             border: 1px solid #eaeef2;
+            overflow-y: auto;
+            max-height: calc(100% - 60px);
+            transition: border-radius 0.3s ease, background 0.3s ease, border-color 0.3s ease;
         }
 
         .preview-cover {
@@ -1057,7 +1240,6 @@
             margin-left: 1rem;
         }
 
-        /* ИСПРАВЛЕНИЕ: Юзернейм через # */
         .preview-nickname {
             font-size: 0.9rem;
             color: #6f767d;
@@ -1072,7 +1254,6 @@
             opacity: 0.8;
         }
 
-        /* ИСПРАВЛЕНИЕ: Перенос строк в описании */
         .preview-bio {
             font-size: 0.85rem;
             color: #4a525a;
@@ -1118,46 +1299,6 @@
         .preview-stat-label {
             font-size: 0.7rem;
             color: #8e969e;
-        }
-
-        /* ИСПРАВЛЕНИЕ: Кнопка предпросмотра справа снаружи */
-        .preview-toggle-btn {
-            position: absolute;
-            right: -70px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 140px;
-            height: 44px;
-            background: white;
-            border: 2px solid #6b46c1;
-            border-radius: 0 22px 22px 0;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            padding-left: 16px;
-            cursor: pointer;
-            color: #6b46c1;
-            font-weight: 600;
-            box-shadow: 4px 4px 12px rgba(0,0,0,0.05);
-            transition: all 0.25s;
-            z-index: 20;
-            gap: 8px;
-            font-size: 0.85rem;
-        }
-
-        .preview-toggle-btn:hover {
-            background: #6b46c1;
-            color: white;
-            right: -72px;
-            box-shadow: 6px 6px 16px rgba(107, 70, 193, 0.2);
-        }
-
-        .preview-toggle-btn i {
-            transition: transform 0.25s;
-        }
-
-        .preview-toggle-btn.active i {
-            transform: rotate(180deg);
         }
 
         .avatar-section {
@@ -1301,6 +1442,7 @@
             padding: 1.5rem;
             max-width: 450px;
             width: 90%;
+            transition: border-radius 0.3s ease;
         }
 
         .crop-area {
@@ -1339,7 +1481,7 @@
             resize: vertical;
             min-height: 80px;
             background: #f9fbfc;
-            transition: border 0.15s ease, background 0.15s ease, color 0.3s ease;
+            transition: border 0.15s ease, background 0.15s ease, color 0.3s ease, border-radius 0.3s ease;
             outline: none !important;
         }
 
@@ -1384,6 +1526,7 @@
             padding: 1.5rem;
             max-width: 350px;
             width: 90%;
+            transition: border-radius 0.3s ease;
         }
 
         .calendar-header {
@@ -1428,7 +1571,6 @@
             margin-bottom: 0.5rem;
         }
 
-        /* ИСПРАВЛЕНИЕ: Анимация календаря */
         .calendar-days {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
@@ -1474,7 +1616,6 @@
             background: transparent;
         }
 
-        /* ИСПРАВЛЕНИЕ: Кнопка продолжения (активна только после выбора даты) */
         .calendar-continue-btn {
             background: #101010;
             color: white;
@@ -1488,7 +1629,7 @@
             cursor: pointer;
             opacity: 0.5;
             pointer-events: none;
-            transition: opacity 0.3s ease, background 0.15s;
+            transition: opacity 0.3s ease, background 0.15s, border-radius 0.3s ease;
         }
 
         .calendar-continue-btn.active {
@@ -1541,7 +1682,7 @@
             border-radius: 30px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.15s, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+            transition: all 0.15s, background 0.3s ease, border-color 0.3s ease, color 0.3s ease, border-radius 0.3s ease;
             outline: none !important;
         }
 
@@ -1559,7 +1700,7 @@
             border-radius: 30px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.15s, background 0.3s ease, border-color 0.3s ease;
+            transition: all 0.15s, background 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease;
             outline: none !important;
         }
 
@@ -1596,7 +1737,7 @@
             justify-content: center;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            transition: opacity 0.3s ease, visibility 0.3s ease, background 0.3s ease;
         }
 
         .loading-overlay.active {
@@ -1618,7 +1759,6 @@
             min-height: 60px;
         }
 
-        /* ИСПРАВЛЕНИЕ: Анимации иконок загрузки */
         .loading-icon {
             font-size: 2.5rem;
             animation: float 2s infinite ease-in-out;
@@ -1645,6 +1785,7 @@
             color: #1e1e1e;
             margin-bottom: 2rem;
             min-height: 72px;
+            transition: color 0.3s ease;
         }
 
         .loading-progress {
@@ -1661,22 +1802,21 @@
             height: 100%;
             background: #1b1f23;
             border-radius: 4px;
-            transition: width 0.3s ease;
+            transition: width 0.3s ease, background 0.3s ease;
         }
 
         .loading-status {
             font-size: 0.9rem;
             color: #6f767d;
+            transition: color 0.3s ease;
         }
 
-        /* ========== СТИЛИ ДЛЯ КАСТОМИЗАЦИИ ========== */
+        /* ========== КАСТОМИЗАЦИЯ ========== */
         .customize-section {
             max-height: 0;
             opacity: 0;
             overflow: hidden;
-            transition: max-height 0.6s cubic-bezier(0.2, 0.9, 0.3, 1), 
-                        opacity 0.4s ease,
-                        margin 0.4s ease;
+            transition: max-height 0.6s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s ease, margin 0.4s ease;
             margin: 0;
             padding: 0;
         }
@@ -1759,7 +1899,6 @@
             color: #2a3138;
         }
 
-        /* ИСПРАВЛЕНИЕ: Видимый прямоугольник для эмодзи */
         .emoji-style {
             display: flex;
             gap: 1rem;
@@ -1895,7 +2034,7 @@
             border: 1px solid #eaeef2;
             display: none;
             margin-top: 1rem;
-            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, border-radius 0.3s ease;
         }
 
         .main-menu.active {
@@ -1946,6 +2085,8 @@
 
         .menu-items {
             padding: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
         }
 
         .menu-item {
@@ -1970,121 +2111,33 @@
         }
 
         @media (max-width: 480px) {
-            body {
-                padding: 0.75rem;
-            }
-            
-            .auth-container {
-                padding: 1.75rem 1.25rem;
-                border-radius: 28px;
-            }
-            
-            .cube-logo {
-                width: 56px;
-                height: 56px;
-            }
-            
-            .outer-cube {
-                width: 56px;
-                height: 56px;
-            }
-            
-            .inner-cube {
-                width: 36px;
-                height: 36px;
-                top: 10px;
-                left: 10px;
-            }
-            
-            .app-name {
-                font-size: 1.8rem;
-            }
-            
-            .form-title {
-                font-size: 1.4rem;
-            }
-            
-            .action-btn {
-                padding: 0.8rem 1.2rem;
-            }
-            
-            .policy-links a {
-                white-space: normal;
-            }
-            
-            .theme-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .profile-preview-panel.active {
-                right: -20px;
-                width: 240px;
-            }
-
-            .preview-toggle-btn {
-                width: 100px;
-                right: -50px;
-                font-size: 0.75rem;
-                padding-left: 8px;
-            }
-            
-            .preview-toggle-btn:hover {
-                right: -52px;
-            }
+            body { padding: 0.75rem; }
+            .auth-container { padding: 1.75rem 1.25rem; border-radius: 28px; }
+            .cube-logo { width: 56px; height: 56px; }
+            .outer-cube { width: 56px; height: 56px; }
+            .inner-cube { width: 36px; height: 36px; top: 10px; left: 10px; }
+            .app-name { font-size: 1.8rem; }
+            .form-title { font-size: 1.4rem; }
+            .action-btn { padding: 0.8rem 1.2rem; }
+            .policy-links a { white-space: normal; }
+            .theme-grid { grid-template-columns: repeat(2, 1fr); }
+            .profile-preview-panel { width: 240px; right: -400px; }
+            .profile-preview-panel.active { right: -20px; }
+            .preview-toggle-btn { right: -50px; width: 50px; height: 110px; }
+            .preview-toggle-btn:hover { right: -52px; }
+            .preview-toggle-btn.active { right: -30px; }
         }
-
         @media (max-width: 360px) {
-            .auth-container {
-                padding: 1.5rem 1rem;
-            }
-            
-            .register-tabs {
-                flex-direction: column;
-                gap: 4px;
-            }
-            
-            .row-space-between {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.8rem;
-            }
-            
-            .policy-links {
-                flex-direction: column;
-                gap: 0.5rem;
-                align-items: center;
-            }
-            
-            .profile-setup-actions {
-                flex-direction: column;
-            }
-
-            .profile-preview-panel.active {
-                right: -10px;
-                width: 200px;
-                padding: 1rem;
-            }
-
-            .preview-toggle-btn {
-                width: 80px;
-                right: -40px;
-                padding-left: 6px;
-            }
-            
-            .preview-toggle-btn span {
-                display: none;
-            }
+            .auth-container { padding: 1.5rem 1rem; }
+            .register-tabs { flex-direction: column; gap: 4px; }
+            .row-space-between { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            .policy-links { flex-direction: column; gap: 0.5rem; align-items: center; }
+            .profile-setup-actions { flex-direction: column; }
+            .profile-preview-panel { width: 200px; right: -340px; }
+            .profile-preview-panel.active { right: -10px; }
+            .preview-toggle-btn { right: -44px; width: 44px; height: 100px; }
         }
-
-        .switch-prompt {
-            text-align: center;
-            color: #5a636b;
-            font-size: 0.9rem;
-            margin-top: 1.5rem;
-            clear: both;
-            position: relative;
-            padding: 0.5rem 0;
-        }
+        .switch-prompt { text-align: center; color: #5a636b; font-size: 0.9rem; margin-top: 1.5rem; clear: both; position: relative; padding: 0.5rem 0; }
     </style>
 </head>
 <body class="theme-light">
@@ -2375,7 +2428,7 @@
     </div>
 
     <!-- ========== ФУТЕР ========== -->
-    <div class="footer-links">
+    <div class="footer-links" id="footerLinks">
         <div class="policy-links">
             <a href="#" id="footerTermsLink">Условия пользования</a>
             <span style="color: #c0c8cf;">|</span>
@@ -2626,14 +2679,12 @@
                     </div>
                 </div>
 
-                <!-- КНОПКА ПРЕДПРОСМОТРА - СПРАВА СНАРУЖИ -->
+                <!-- НОВАЯ КНОПКА ПРЕДПРОСМОТРА: ВЕРТИКАЛЬНАЯ, ВЫСТУПАЕТ СПРАВА -->
                 <div class="preview-toggle-btn" id="previewToggleBtn">
-                    <i class="fas fa-eye"></i>
-                    <span>Предпросмотр</span>
                     <i class="fas fa-chevron-right"></i>
                 </div>
 
-                <!-- ПАНЕЛЬ ПРЕДПРОСМОТРА - ОТКРЫВАЕТСЯ СПРАВА -->
+                <!-- ПАНЕЛЬ ПРЕДПРОСМОТРА -->
                 <div class="profile-preview-panel" id="previewPanel">
                     <div class="preview-header">
                         <span class="preview-title">Предпросмотр профиля</span>
@@ -2696,7 +2747,6 @@
             </div>
             <div class="calendar-days" id="calendarDays"></div>
             
-            <!-- КНОПКА ПРОДОЛЖИТЬ - АКТИВНА ТОЛЬКО ПОСЛЕ ВЫБОРА ДАТЫ -->
             <button id="calendarContinueBtn" class="calendar-continue-btn">
                 <i class="fas fa-check"></i> Продолжить
             </button>
@@ -3511,7 +3561,6 @@
             let currentDate = new Date();
             let selectedDate = null;
 
-            // Функция для получения названия месяца
             function getMonthName(month) {
                 const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
                 return months[month];
@@ -3564,7 +3613,6 @@
                         document.getElementById('previewBirthdayText').innerText = formattedDate;
                         document.getElementById('previewBirthday').style.display = 'flex';
                         
-                        // АКТИВИРУЕМ КНОПКУ ПРОДОЛЖИТЬ
                         document.getElementById('calendarContinueBtn').classList.add('active');
                     };
                     
@@ -3572,7 +3620,6 @@
                 }
             }
 
-            // ИСПРАВЛЕНИЕ: Анимация перелистывания
             function renderCalendarWithAnimation() {
                 const daysContainer = document.getElementById('calendarDays');
                 daysContainer.classList.add('fade-out');
@@ -3604,7 +3651,6 @@
                     calendarModal.classList.remove('active');
                 });
                 
-                // ИСПРАВЛЕНИЕ: Используем анимированную версию
                 document.getElementById('prevMonthBtn').addEventListener('click', function() {
                     currentDate.setMonth(currentDate.getMonth() - 1);
                     renderCalendarWithAnimation();
@@ -3615,14 +3661,12 @@
                     renderCalendarWithAnimation();
                 });
                 
-                // Кнопка продолжения
                 continueBtn.addEventListener('click', function() {
                     if (selectedDate) {
                         calendarModal.classList.remove('active');
                     }
                 });
                 
-                // Годы
                 const yearsContainer = document.getElementById('calendarYears');
                 const currentYear = new Date().getFullYear();
                 for (let year = currentYear - 80; year <= currentYear; year++) {
@@ -3651,6 +3695,13 @@
                         opt.classList.add('active');
                     }
                 });
+
+                // Обновляем цвета загрузочного экрана в реальном времени
+                const loadingOverlay = document.getElementById('loadingOverlay');
+                const loadingBar = document.getElementById('loadingBar');
+                if (loadingOverlay && loadingBar) {
+                    // Цвета фона и полосы будут обновлены через CSS благодаря классу на body
+                }
             }
 
             function initThemes() {
@@ -3700,8 +3751,14 @@
                 const radiusValue = document.getElementById('radiusValue');
                 radiusSlider.addEventListener('input', function() {
                     radiusValue.innerText = this.value;
-                    document.querySelectorAll('.auth-container, .modal-content, .action-btn, .input-field, .register-tabs').forEach(el => {
-                        el.style.borderRadius = (this.value * 2) + 'px';
+                    const radius = (this.value * 2) + 'px';
+                    // Применяем ко всем основным элементам интерфейса
+                    document.querySelectorAll('.auth-container, .modal-content, .action-btn, .input-field, .register-tabs, .alt-btn, .skip-btn, .save-btn, .modal-close-btn, .calendar-container, .crop-container, .profile-preview-panel, .preview-toggle-btn, .main-menu, .bio-textarea, .cover-preview, .avatar-preview, .calendar-continue-btn, input[type="checkbox"]').forEach(el => {
+                        el.style.borderRadius = radius;
+                    });
+                    // Отдельно для вложенных элементов, где нужен меньший радиус
+                    document.querySelectorAll('.register-tab, .calendar-day, .theme-option, .status-option, .emoji-option, .calendar-year, .calendar-nav-btn').forEach(el => {
+                        el.style.borderRadius = (this.value * 1.5) + 'px';
                     });
                 });
                 
@@ -3778,13 +3835,10 @@
                 }
                 
                 showLoadingScreen(function() {
-                    // Скрываем контейнер авторизации
                     document.getElementById('authContainer').style.display = 'none';
                     document.getElementById('footerLinks').style.display = 'none';
-                    // Показываем главное меню
                     document.getElementById('mainMenu').classList.add('active');
                     
-                    // Обновляем данные в меню
                     const displayName = document.getElementById('profileName').value || 'CubeX User';
                     const username = document.getElementById('profileNickname').value || 'cubex_user';
                     document.getElementById('menuDisplayName').innerText = displayName;
@@ -3802,7 +3856,6 @@
 
             // ========== МОДАЛКИ ПОЛИТИКИ И УСЛОВИЙ ==========
             function initModals() {
-                // Восстановление пароля
                 document.getElementById('forgotPasswordLink').addEventListener('click', function(e) {
                     e.preventDefault();
                     document.getElementById('forgotPasswordModal').classList.add('active');
@@ -3826,7 +3879,6 @@
                     document.getElementById('forgotPasswordModal').classList.remove('active');
                 });
                 
-                // Политика конфиденциальности
                 function openPrivacyModal(e) {
                     if (e) e.preventDefault();
                     document.getElementById('privacyModal').classList.add('active');
@@ -3879,7 +3931,6 @@
 
             // ========== ОБРАБОТЧИКИ ФОРМ ==========
             function initFormHandlers() {
-                // Логин
                 document.getElementById('loginFormElement').addEventListener('submit', function(e) {
                     e.preventDefault();
                     
@@ -3914,7 +3965,6 @@
                     }
                 });
                 
-                // Регистрация
                 document.getElementById('registerFormElement').addEventListener('submit', function(e) {
                     e.preventDefault();
                     
@@ -4083,23 +4133,18 @@
 
             // ========== ИНИЦИАЛИЗАЦИЯ ==========
             function init() {
-                // Переключение форм
                 document.getElementById('switchToRegisterBtn').addEventListener('click', showRegister);
                 document.getElementById('switchToLoginBtn').addEventListener('click', showLogin);
                 
-                // Табы входа
                 document.getElementById('loginEmailTab').addEventListener('click', () => switchLoginMethod('email'));
                 document.getElementById('loginPhoneTab').addEventListener('click', () => switchLoginMethod('phone'));
                 
-                // Табы регистрации
                 document.getElementById('regEmailTab').addEventListener('click', () => switchRegisterMethod('email'));
                 document.getElementById('regPhoneTab').addEventListener('click', () => switchRegisterMethod('phone'));
                 
-                // Кнопки отправки кода
                 document.getElementById('sendCodeBtn').addEventListener('click', window.requestPhoneCode);
                 document.getElementById('sendRegCodeBtn').addEventListener('click', window.requestRegisterCode);
                 
-                // Форматирование телефонов
                 const phoneInputs = document.querySelectorAll('input[type="tel"]');
                 phoneInputs.forEach(input => {
                     if (!input.value || input.value === '') {
@@ -4110,7 +4155,6 @@
                     });
                 });
                 
-                // Валидация
                 const usernameInput = document.getElementById('username');
                 if (usernameInput) {
                     usernameInput.addEventListener('blur', validateUsername);
@@ -4121,7 +4165,6 @@
                     emailInput.addEventListener('blur', validateEmail);
                 }
                 
-                // Кнопки назад
                 document.getElementById('profileBackBtn').addEventListener('click', function() {
                     closeProfileSetupModal();
                     showRegister();
@@ -4132,7 +4175,6 @@
                     openProfileSetupModal();
                 });
                 
-                // Инициализация компонентов
                 initPasswordToggles();
                 initModals();
                 initFormHandlers();
@@ -4143,10 +4185,8 @@
                 initThemes();
                 initCalendar();
                 
-                // Проверка никнейма в профиле
                 document.getElementById('profileNickname').addEventListener('blur', validateProfileNickname);
                 
-                // Кнопка продолжения в профиле
                 document.getElementById('saveProfileBtn').addEventListener('click', function() {
                     if (validateProfileNickname()) {
                         closeProfileSetupModal();
@@ -4159,7 +4199,6 @@
                     openCustomizeModal();
                 });
                 
-                // Кнопки в кастомизации
                 document.getElementById('skipCustomizeBtn').addEventListener('click', function() {
                     closeCustomizeModal();
                     completeSetup();
@@ -4170,7 +4209,6 @@
                     completeSetup();
                 });
                 
-                // Начальное состояние
                 switchLoginMethod('email');
                 switchRegisterMethod('email');
                 
